@@ -9,10 +9,10 @@
 \title{Supporting Information\\[4pt]\large Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs}\author{}\date{}
 \begin{document}
 \maketitle
-\noindent This document contains the exhibits referred to in the main text as Tables S1--S9 and Figures S1--S5. All numbers are generated from the same results files as the main text; the paragraph above each exhibit describes how it was built.
+\noindent This document contains the exhibits referred to in the main text as Tables S1--S12 and Figures S1--S6. All numbers are generated from the same results files as the main text; the paragraph above each exhibit describes how it was built.
 
 \section{Measurement validity and bias of the disposal signal (Table S1)}
-Panel A reports the AUC of the two-model signal against the clean-label disposal indicator within each subgroup of the \ValN{} Gate-1 divisions, with a stratified bootstrap 95 percent interval (2,000 resamples); the gap is the mean signal minus the realised disposal rate. Periods are by the division's fiscal year, whereas Table~\ref{tab:sample} splits by filing collection, so \PeriodSrcShift{} divisions filed in late 2016 and effective in 2017 count as 2017+ here and as 2001--2016 there. The likelihood-ratio tests compare a logit of the outcome on logit($S$) with group dummies added (calibration) and with group $\times$ logit($S$) interactions added (discrimination). Parent assets are the surviving company's total assets stated in the filing, available from 2009; market capitalisation and foreign ownership are defined for listed parents; GICS sectors come from Compustat Global. Panel B reads the same filings with and without the parent's and new company's names, group names, tickers and dates; the AUC difference is a paired bootstrap over events, and the self-reported subset uses the model's own flag for having used knowledge outside the filing. Panel C gives Cohen's $\kappa$ between the two models' structured extractions on the identified first run; a ``definition split'' marks a field whose boundary the two models interpret differently (Model~B marks the form line ``re-listing application: no'' as a mention of listing), not a reading disagreement. Panel D sets \citeA{kang2025}, Table 1, Panel A (525 \captive{}s by listed parents, 2001--2021) beside the majority-vote extraction on our listed-parent filings of the same years and our outcome labels on the clean-label listed-parent divisions.
+Panel A reports the AUC of the two-model signal against the clean-label disposal indicator within each subgroup of the \ValN{} Gate-1 divisions, with a stratified bootstrap 95 percent interval (2,000 resamples); the gap is the mean signal minus the realised disposal rate. Periods are by the division's fiscal year, whereas Table~\ref{tab:sample} splits by filing collection, so \PeriodSrcShift{} divisions filed in late 2016 and effective in 2017 count as 2017+ here and as 2001--2016 there. The likelihood-ratio tests compare a logit of the outcome on logit($S$) with group dummies added (calibration) and with group $\times$ logit($S$) interactions added (discrimination). Parent assets are the surviving company's total assets stated in the filing, available from 2009; market capitalisation and foreign ownership are defined for listed parents; GICS sectors come from Compustat Global. Panel B reads the same filings with and without the parent's and new company's names, group names, tickers and dates; the AUC difference is a paired bootstrap over events, and the self-reported subset uses the model's own flag for having used knowledge outside the filing. Panel C gives Cohen's $\kappa$ between the two models' structured extractions on the identified first run; a ``definition split'' marks a field whose boundary the two models interpret differently (Model~B marks the form line ``re-listing application: no'' as a mention of listing), not a reading disagreement. Panel D sets \citeA{kang2025}, Table 1, Panel A (525 \captive{}s by listed parents, 2001--2021) beside the majority-vote extraction on our listed-parent filings of the same years and our outcome labels on the clean-label listed-parent divisions; their near-universal specialisation code (\KLSpecial{} percent) and rare efficiency code (\KLEff{}) are not comparable with a multi-label extraction that records both for almost every filing.
 \begin{sidewaystable}[htbp]\centering\caption{Validity and bias of the disposal signal}\label{tab:s_validity}
 {\scriptsize\setlength{\tabcolsep}{3pt}\input{../tables/S_validity}}
 \tabnote{Panel A: subgroup AUC with bootstrap intervals and calibration gaps; Panel B: identified against anonymised readings; Panel C: two-model agreement on extracted facts; Panel D: comparison with the hand coding of \citeA{kang2025}. Construction in the text above.}
@@ -33,7 +33,7 @@ The logit is estimated on Korean common stocks in Compustat Global (consolidated
 \section{Industry fixed effects and clustered inference (Table S4)}
 Table S4 re-estimates the coefficient on the signal in the specification of Table~\ref{tab:returns}, column (1), with the stated fixed effects---GICS sector, GICS industry and two-digit SIC codes of the parent from Compustat Global, linked by gvkey and taken from the current classification---and reports $p$-values from HC1, parent-clustered and two-way parent-and-year-clustered standard errors, on the \NScoreOneY{} events with a signal and a full one-year window for the one-year outcomes and the \AnnCarSampleN{} with a three-day return for the announcement outcome, drawn from \IndustryEvents{} scored events of \IndustryParents{} parents.
 \begin{table}[htbp]\centering\caption{Returns on the signal with alternative fixed effects and clustering}\label{tab:s_industry}
-{\footnotesize\setlength{\tabcolsep}{3pt}\input{../tables/S_industry_fe}}\tabnote{Coefficient on the signal in the specification of Table~\ref{tab:returns}, column (1), re-estimated with each set of fixed effects; one-year rows on \NScoreOneY{} events with a signal and a full window, announcement rows on the \AnnCarSampleN{} with a three-day return (\IndustryParents{} parents).}\end{table}
+{\scriptsize\setlength{\tabcolsep}{3pt}\input{../tables/S_industry_fe}}\tabnote{Coefficient on the signal in the specification of Table~\ref{tab:returns}, column (1), re-estimated with each set of fixed effects; one-year rows on \NScoreOneY{} events with a signal and a full window, announcement rows on the \AnnCarSampleN{} with a three-day return (\IndustryParents{} parents).}\end{table}
 
 \section{Comparison with the hand-coded sample of Kang and Lee (Table S5)}
 The left column of Table S5 gives the results \citeA{kang2025} report for \KLN{} \captive{}s announced by listed parents between 2001 and 2021; their long-run abnormal returns use a matched portfolio and their ownership measure is the controlling family's and inside directors' stake. The right column gives this paper's counterparts, with market-adjusted buy-and-hold returns and the controlling block of the main text. The two samples were built independently from the regulator's filings; Table S1, Panel D, compares the two samples' purpose codes and outcome shares.
@@ -59,6 +59,77 @@ Figure S1 draws the Kaplan--Meier shares of Table~\ref{tab:gate1}, Panel B, at t
 
 \section{Definitions in full (Table S9)}
 {\footnotesize\input{../tables/S_defs_full_jifma}}
+
+\section{Theory, hypotheses and design (Tables S10--S12, Figure S6)}
+Table S10 summarises the four theoretical strands of Section~\ref{sec:theory} and the prediction each yields; Figure S6 places the hypotheses on the two steps of a \captive{}; Table S11 lists, for each hypothesis, the prediction, its rival and the test that decides between them (Section~\ref{sec:setting}); Table S12 links the alternative explanations of the associations to the design devices that address them (Section~\ref{sec:design}).
+
+\begin{table}[htbp]
+\centering
+\caption{Theoretical strands and the predictions they yield}\label{tab:theory}
+{\scriptsize\singlespacing\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.2cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{1.3cm}}
+\toprule
+Strand (sources) & Mechanism in a \captive{} & Observable implication & Hypothesis \\
+\midrule
+Principal--principal \cite{young2008, johnson2000, claessens2002} & The controller bears $\alpha_i L_i$ of the parent's loss and keeps $G_i$; a disposal is undertaken when $G_i > \alpha_i L_i$, eq.~\eqref{eq:pp} & Smaller cash-flow stake $\rightarrow$ more disposal-oriented divisions (reduced form: the harmful-disposal channel must dominate other ownership-related motives); given complete revelation and no later re-entry of the stake, it predicts the outcome only through the intention it shapes (H2's conditional clause) & H2 \\
+Disclosure economics \cite{crawford1982, farrell1996, nanda1991, jensen1976} & Form categories are cheap talk; counterparty-addressed statements and binding commitments are self-committing and verifiable & Text forecasts the disposal beyond financials and form categories, eq.~\eqref{eq:posterior}; sharpest for disposals that follow quickly & H1 \\
+Efficient reading vs limited attention \cite{schipper1986, hirshleifer2003, dellavigna2009} & Efficient: the forecast is in the announcement price. Limited attention: the salient growth story is priced, the buried implication arrives with the event & $b_A < 0, b_Y = 0$ against $b_A \ge 0, b_Y < 0$, eq.~\eqref{eq:market}; the drift concentrated in early disposals; a larger loss for small-block parents (ancillary) & H3 \\
+Mandated disclosure and remedies \cite{benshahar2014, jiang2016} & Mandates change what is written, not what is intended; the appraisal right is a put with moneyness $m_i$, eq.~\eqref{eq:moneyness}; voluntary commitments bond the controller (the listing review leaves no testable trace yet) & The protection block appears once the form applies and the mean forecast does not change (H4a); the package's reception effect, of either sign, is identified against equity spin-offs; reaction rises with $m_i$ where the right exists (H4b); binding content, not presence, separates intentions (H4c) & H4a--c \\
+\bottomrule
+\end{tabular}}
+\tabnote{$\alpha_i$: controller's cash-flow stake; $L_i$, $G_i$: the parent's loss and the controller's outside gain from a disposal (unobserved); $\pi_i$: a reader's forecast from the filing text; $b_A$, $b_Y$: slopes of the announcement and one-year returns on the forecast; $m_i$: appraisal-price moneyness.}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/F1_framework_jifma.pdf}
+\caption{The two steps of a \captive{} and the hypotheses}\label{fig:framework}
+\tabnote{Boxes are the quantities the paper measures; arrows carry the hypotheses of Section~\ref{sec:setting}. H1 and H2 concern what the filing reveals and why, H3 how the market and the minority's returns respond, H4a--c the three channels of the 2022 reform.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Hypotheses, rival predictions and tests}\label{tab:hyp}
+{\scriptsize\singlespacing\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.7cm}>{\raggedright\arraybackslash}p{4.4cm}}
+\toprule
+Hypothesis & Prediction (theory) & Rival prediction & Test and exhibit \\
+\midrule
+H1 legibility & Filing text predicts disposal beyond financials and purpose categories; sharpest for early disposals (disclosure economics, counterparty-addressed statements) & No increment over financials (boilerplate) or over purpose categories (form-only reading) & Nested cross-validated models M0--M3 with bootstrap increments; Cox hazard with period strata; Table~\ref{tab:gate1}, Fig.~S1 \\
+H2 stake & Smaller block $\rightarrow$ stronger signal, more disposals; block adds nothing given the signal (principal--principal) & Block unrelated to signal and disposal (restricted efficiency account) & Signal and disposal on the block with year, industry FE, firm clusters, foreign ownership, board; Table~\ref{tab:block} \\
+H3 market & (a) non-negative announcement reaction, (b) drift concentrated in early disposals, (c) a larger one-year loss for small-block parents (limited attention; (c) ancillary, motivated by eq.~\eqref{eq:pp}) & Lower announcement return and no drift where the filing signals disposal (efficient reading) & Announcement CAR and one-year rank on the signal; benchmarks, FE, clusters, controls; realised early disposal; Table~\ref{tab:returns}, Fig.~\ref{fig:signal} \\
+H4a information & Protection block appears once the form applies; mean signal unchanged (mandated disclosure). Package reception effect estimated beside it (sign not derived) & Signal and early disposal fall; captive filings become rarer relative to equity spin-offs; reception ambiguous (deterrence) & Captive $\times$ post DiD against equity spin-offs with placebo cut; filing counts by type before and after the cutoff; mean signal and early-disposal rate before and after; Table~\ref{tab:reform}, Panel A \\
+H4b compensation & Three-day reaction rises with appraisal-price moneyness for post-reform captives only (put) & No slope anywhere (right not priced); or a slope that is reversal of the pre-announcement run-up & CAR on moneyness with pre-announcement return controls and pre-reform and equity-spin-off placebos; Table~\ref{tab:reform}, Panel C \\
+H4c bonding & Binding statements below soft, soft below recitals, in signal and disposals (bonding; the listing review is untested, Sec.~\ref{sec:h4}) & Content unrelated to signal and disposal (cheap talk) & Protection-block categories and strength against the signal and labelled disposals; Table~\ref{tab:reform}, Panel B \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Research design: alternative explanations and devices}\label{tab:design}
+{\scriptsize\singlespacing\setlength{\tabcolsep}{4pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{5.4cm}>{\raggedright\arraybackslash}p{6.3cm}}
+\toprule
+Concern & Alternative explanation & Device (exhibit) \\
+\midrule
+Model recall & The model remembers the firm's later history & Name- and date-anonymised re-reading; self-reported outside knowledge; subgroup $\Delta$AUC (Sec.~\ref{sec:validity}; Table S1) \\
+Measurement bias & The signal is inflated for some kinds of firms & Subgroup AUC and calibration; residual-bias regressions; two-model agreement; external hand-coded benchmark (Table S1) \\
+Contribution over hand coding & The signal restates purpose categories or keywords & Nested models M0--M3 with paired-bootstrap increments; keyword and facts-only ladders (Table~\ref{tab:gate1}) \\
+Label censoring & Young divisions look ``retained'' & Cox model with period strata, eq.~\eqref{eq:cox}; Kaplan--Meier by tercile (Table~\ref{tab:gate1}, Fig.~S1) \\
+Omitted firm condition & A troubled parent writes a disposal-like filing and underperforms & Size, value, momentum, leverage, foreign ownership, board; realised early disposal beside the signal (Tables~\ref{tab:returns}, \ref{tab:block}) \\
+Industry; repeat filers & Industry cycles; the same parent files repeatedly & Year + GICS-sector fixed effects; parent- and two-way-clustered errors (Tables~\ref{tab:returns}, \ref{tab:block}, S4) \\
+Benchmark & Market-adjusted returns load on size and value & $5\times5$ and $3\times3$ size/B-M portfolios, matched firm, propensity-matched control (Table~\ref{tab:returns}, Panel C) \\
+Selection into division & Dividing firms differ from the universe & Firm-year selection logit on the Compustat Global universe; propensity support; matched controls (Table S3) \\
+Reform confounded with time & 2023--2026 markets differ & Equity spin-offs as untreated control, eq.~\eqref{eq:did}; placebo cut; 2001--2026, winsorised, median and 21-day variants (Table~\ref{tab:reform}) \\
+Reform is a package & The three measures arrived within one quarter & The DiD is read as the package's effect; each channel is tested by the distinct trace it would leave (Table~\ref{tab:reform}, Panels A--C) \\
+Right not priced; statements cheap & Appraisal right and protection statements are formalities & Moneyness slope with two placebos; protection-block content vs signal and disposals (Table~\ref{tab:reform}) \\
+Label error & Model-read labels are wrong & Tracker cross-check; definition-sensitive labels flipped and dropped (Table S2) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\clearpage
 \bibliographystyle{apacite}
 \bibliography{../tex/refs,../tex/refs_manual}
 \end{document}
