@@ -295,7 +295,7 @@
  },
  "archive": {
   "required": true,
-  "repo_path": "/Users/jihwanw/PhD/Finance/0_pipeline/물적분할-인적분할/replication_repo",
+  "repo_path": "/Users/jihwanw/PhD/Finance/1_submitted/CGIR-captive_spinoffs/replication_repo",
   "readme_path": "README.md",
   "results_release": "v1.1-submission",
   "archive_release": "v1.2-submission",

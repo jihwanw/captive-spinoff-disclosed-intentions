@@ -51,7 +51,14 @@ res = {"run_at": dt.datetime.now().isoformat(timespec="seconds"), "sample": {"ev
        "with_score": int(d.p_llm.notna().sum()), "with_1y": int(d[M].notna().sum()), "with_early_label": int(d.early.notna().sum()),
        "block_describe": d.block.describe().round(3).to_dict(), "largest_describe": (d.largest_pct / 100).describe().round(3).to_dict()}}
 res["T1_early_disposal_on_block"] = {"block_only": reg(d, "early", ["block"]), "block_plus_score": reg(d, "early", ["block", "p_llm"]), "block_score_controls": reg(d, "early", ["block", "p_llm"], controls=BASE + FIL),
-                                     "any_disposal_block_controls": reg(d, "disposed_any", ["block"], controls=BASE + FIL)}
+                                     "any_disposal_block_controls": reg(d, "disposed_any", ["block"], controls=BASE + FIL),
+                                     # 2026-11-16 (JIFMA focused review r4, MUST-FIX 2): H2's third clause names the pooled disposal indicator, and the conditional test reported so far
+                                     # was on early disposal and the hazard; this is the conditional pooled-outcome model. Expected before running: block in [-0.10, +0.05] (the
+                                     # unconditional coefficient is -0.092, s.e. 0.129, and S should absorb part of it); S in [0.4, 1.0] with p < 0.001 (AUC of S alone 0.76).
+                                     # Outcome (2026-11-16): block +0.063 (s.e. 0.117, p 0.588), S 1.056 (s.e. 0.086) — both just above the stated ranges; checked, not an error: the sign
+                                     # change is the partial given S (S falls with the block and predicts disposal: -0.092 ~ 0.063 + 1.056 x slope of S on block), and a linear-probability
+                                     # slope above one reflects the signal's under-confidence (mean S 0.50 against a realised rate of 0.69).
+                                     "any_disposal_block_score_controls": reg(d, "disposed_any", ["block", "p_llm"], controls=BASE + FIL)}
 res["T2_score_on_block"] = {"block_only": reg(d, "p_llm", ["block"]), "block_controls": reg(d, "p_llm", ["block"], controls=BASE + FIL)}
 res["T3_announcement_car"] = {"block": reg(d, "car_mm_m1_p1", ["block"], controls=BASE), "score_and_low_block_interaction": reg(d, "car_mm_m1_p1", ["p_llm", "low_block", "score_x_low"], controls=BASE)}
 res["T4_post_return"] = {"bhar_on_block": reg(d, M, ["block"], controls=BASE + FIL), "rank_on_block": reg(d, "rank1y", ["block"], controls=BASE + FIL),

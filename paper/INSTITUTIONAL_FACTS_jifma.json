@@ -66,9 +66,12 @@
     "28 September 2022",
     "approved on 20 December 2022 for promulgation and immediate effect before the year's end",
     "listing review on 28 September, disclosure form on 18 October, appraisal right at the year's end",
-    "post-reform period begins on 1 October 2022, the first month after the listing review took effect"
+    "post-reform period begins on 1 October 2022, the first month after the listing review took effect",
+    "the listing review \\(28 September\\) and the appraisal right \\(decree approved 20 December\\) arrived within the same three months",
+    "dated no later than the day the cabinet approved the decree creating the right, which the regulator said would be promulgated within the year and take effect on promulgation"
    ],
-   "status": "verified"
+   "status": "verified",
+   "note_2026_11_16": "Filing dates of the transitional subgroup read from data/raw/dart_division_decisions_2017_2026.json (receipt numbers 20221004000197 ... 20221220000359): 4 Oct-20 Dec 2022; the exact promulgation date of the decree was not retrieved from a primary source in this session (law.go.kr body is script-rendered; FSC releases 79126-79199 carry no promulgation notice), so the text does not state it."
   },
   {
    "id": "FSC-appraisal-price-formula",
@@ -150,7 +153,27 @@
    "tex_patterns": [
     "were touched by none of the three",
     "exempt from the reform",
-    "exempt from all three measures"
+    "exempt from all three measures",
+    "applies to captive spin-offs only, which is what makes the equity spin-off an untreated control"
+   ],
+   "status": "verified",
+   "notes": " | 2026-11-16: the revised form's protection item is headed '물적분할의 경우 주주보호방안' (in the case of a captive spin-off) in the filings themselves (code/33 docstring, read from the 61 post-reform blocks)."
+  },
+  {
+   "id": "FSC-2022-09-05-protection-examples",
+   "claim_en": "The regulator's release lists, as examples of shareholder-protection measures, distributing the subsidiary's shares to parent shareholders or offering a share exchange, and returning the gains from the subsidiary's growth to the parent's general shareholders through larger dividends or share buybacks.",
+   "quote_original": "◆ 주주보호방안(예시) • 모회사 주주에게 모회사가 보유한 자회사 주식을 현물배당하거나, 모회사 주식과 신설 자회사 주식을 교환하는 기회를 부여 • 배당확대‧자사주 취득 등을 통해 자회사 성장의 이익을 모회사 일반주주에 환원",
+   "source": {
+    "type": "press release",
+    "title": "물적분할 자회사 상장 관련 일반주주 권익 제고방안",
+    "issuer": "금융위원회",
+    "date": "2022-09-05",
+    "url": "https://www.fsc.go.kr/no010101/78449",
+    "accessed": "2026-11-13",
+    "source_type": "primary"
+   },
+   "tex_patterns": [
+    "regulator's own list of protection measures names dividends and buybacks"
    ],
    "status": "verified"
   }

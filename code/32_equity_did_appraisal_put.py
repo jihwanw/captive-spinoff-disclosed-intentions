@@ -32,7 +32,7 @@ import os, re, json, glob, datetime as dt, numpy as np, pandas as pd
 import statsmodels.api as sm
 from scipy import stats
 
-P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{P}/data/processed"; RAW = f"{P}/data/raw/compustat_global_kr"; STAMP = dt.date.today().strftime("%Y%m%d")
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); OUT = f"{P}/data/processed"; RAW = f"{P}/data/raw/compustat_global_kr"; STAMP = os.environ.get("RUN_STAMP", dt.date.today().strftime("%Y%m%d"))   # RUN_STAMP lets a same-day rerun keep the released file (2026-11-14: 20261114 is in v2.1-jifma; the rerun writes 20261114b)
 R = {"generated": dt.datetime.now().astimezone().isoformat(timespec="seconds"), "expectations_preregistered": __doc__.split("Pre-registered expectations")[1].split("Outputs:")[0].strip()}
 CUT = pd.Timestamp("2022-10-01"); PLACEBO_CUT = pd.Timestamp("2019-10-01")
 
@@ -183,7 +183,8 @@ for e in ok.itertuples():
     c_m1 = g[g.index < e.day0].prccd; adj = (g.prccd / g.ajexdi * g.trfd.fillna(1.0))
     a_m1 = adj[adj.index < e.day0]; a_250 = adj[adj.index >= e.day0]
     hold = float(a_250.iloc[min(250, len(a_250) - 1)] / a_m1.iloc[-1] - 1) if len(a_m1) and len(a_250) >= 200 else np.nan
-    vals.append({"rcept_no": e.rcept_no, "close_m1": float(c_m1.iloc[-1]) if len(c_m1) else np.nan, "p_formula_proxy": proxy, "hold_1y_from_m1": hold, "board_ts": bd})
+    ret_1w = float(a_m1.iloc[-1] / a_m1.iloc[-6] - 1) if len(a_m1) >= 6 else np.nan; ret_1m = float(a_m1.iloc[-1] / a_m1.iloc[-22] - 1) if len(a_m1) >= 22 else np.nan   # 2026-11-14: reversal controls for the moneyness test
+    vals.append({"rcept_no": e.rcept_no, "close_m1": float(c_m1.iloc[-1]) if len(c_m1) else np.nan, "p_formula_proxy": proxy, "hold_1y_from_m1": hold, "board_ts": bd, "ret_pre_1w": ret_1w, "ret_pre_1m": ret_1m})
 ok = ok.drop(columns=["close_m1"]).merge(pd.DataFrame(vals), on="rcept_no", how="left")
 ok["m_app"] = ok.p_app / ok.close_m1 - 1; ok["m_proxy"] = ok.p_formula_proxy / ok.close_m1 - 1
 post_cap = ok[(ok.type == "captive") & (ok.post == 1) & ok.p_app.notna() & ok.close_m1.notna()].copy()
@@ -196,7 +197,19 @@ def slope(d, x, y="car_mm_m1_p1"):
     if len(d) < 8: return {"n": int(len(d))}
     X = sm.add_constant(d[[x]].astype(float)); m = sm.OLS(d[y].astype(float), X).fit(cov_type="HC1")
     return {"n": int(len(d)), "slope": round(float(m.params[x]), 4), "se": round(float(m.bse[x]), 4), "p": round(float(m.pvalues[x]), 3), "spearman": round(float(stats.spearmanr(d[x], d[y]).statistic), 3), "spearman_p": round(float(stats.spearmanr(d[x], d[y]).pvalue), 3)}
+def slope_ctrl(d, x, y="car_mm_m1_p1", ctrls=("ret_pre_1w", "ret_pre_1m")):
+    """moneyness slope with the pre-announcement one-week and one-month returns as controls: m = K / P(-1) - 1 with K a pre-board-date average price is,
+    mechanically, the recent price change with the sign reversed, so a positive slope could be short-horizon reversal (focused review r1, 2026-11-14)"""
+    d = d.dropna(subset=[x, y] + list(ctrls)); d = d[d[x].abs() <= 0.5]
+    if len(d) < 8: return {"n": int(len(d))}
+    X = sm.add_constant(d[[x] + list(ctrls)].astype(float)); m = sm.OLS(d[y].astype(float), X).fit(cov_type="HC1")
+    return {"n": int(len(d)), "slope": round(float(m.params[x]), 4), "se": round(float(m.bse[x]), 4), "p": round(float(m.pvalues[x]), 3),
+            "controls": {c: {"coef": round(float(m.params[c]), 4), "p": round(float(m.pvalues[c]), 3)} for c in ctrls},
+            "corr_m_with_ret_1m": round(float(d[x].corr(d["ret_pre_1m"])), 3)}
 R["appraisal"]["car3_on_moneyness_post_captive_stated"] = slope(post_cap, "m_app")
+R["appraisal"]["car3_on_moneyness_post_captive_stated_ctrl_prereturns"] = slope_ctrl(post_cap, "m_app")
+R["appraisal"]["car21_on_moneyness_post_captive_stated_ctrl_prereturns"] = slope_ctrl(post_cap, "m_app", "car_mm_0_p20")
+R["appraisal"]["placebo_car3_on_proxy_pre_captive_2017_2022_ctrl_prereturns"] = slope_ctrl(ok[(ok.type == "captive") & (ok.post == 0) & (ok.src == "2017+")], "m_proxy")
 R["appraisal"]["car21_on_moneyness_post_captive_stated"] = slope(post_cap, "m_app", "car_mm_0_p20")
 R["appraisal"]["placebo_car3_on_proxy_pre_captive_2017_2022"] = slope(ok[(ok.type == "captive") & (ok.post == 0) & (ok.src == "2017+")], "m_proxy")
 R["appraisal"]["placebo_car3_on_proxy_equity_2017plus"] = slope(ok[(ok.type == "equity") & (ok.src == "2017+")], "m_proxy")

@@ -26,7 +26,10 @@ for p in range(1, pages + 1):
     words = [(float(a), float(b), float(c), float(d), t) for a, b, c, d, t in re.findall(r'<word xMin="([0-9.]+)" yMin="([0-9.]+)" xMax="([0-9.]+)" yMax="([0-9.]+)">([^<]*)</word>', bbox)]
     xs = [c for a, b, c, d, t in words if not (t.isdigit() and len(t) <= 3 and d > ph - margin)]   # ignore the page number in the footer
     if xs and max(xs) > right + 1.0: beyond[p] = round(max(xs) - right, 1)
-print(f"errors {errors} | undefined {undefined} | overfull {len(over)} | pages {pages} | text block right edge {paperw - margin:.1f}pt (portrait)")
+# floats taller than the page are clipped at the bottom (2026-11-16: Table 10's note lost its last line, 87pt over, unreported by the hbox count)
+toolarge = re.findall(r"Float too large for page by ([0-9.]+)pt on input line (\d+)", log) + re.findall(r"Overfull \\vbox \(([0-9.]+)pt too high\)(.*)", log)
+print(f"errors {errors} | undefined {undefined} | overfull {len(over)} | floats too large {len(toolarge)} | pages {pages} | text block right edge {paperw - margin:.1f}pt (portrait)")
 for (w, where), s in zip(over, srcs): print(f"  overfull {w}pt {where}  <- {s}")
+for w, where in toolarge: print(f"  float too large {w}pt (input line {where})")
 for p, d in beyond.items(): print(f"  page {p}: glyphs {d}pt beyond the text block")
-sys.exit(1 if (errors or undefined or over or beyond) else 0)
+sys.exit(1 if (errors or undefined or over or toolarge or beyond) else 0)

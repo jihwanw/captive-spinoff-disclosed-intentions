@@ -19,7 +19,7 @@ import json, os, re, sys, time, configparser, urllib.request, urllib.parse, date
 from difflib import SequenceMatcher
 import xml.etree.ElementTree as ET
 
-P = "/Users/jihwanw/PhD/Finance/0_pipeline/물적분할-인적분할"
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root (paper folder moved to 1_submitted/CGIR-captive_spinoffs on 2026-11-03; was an absolute path)
 EVENTS = f"{P}/data/raw/dart_division_decisions_2017_2026.json"
 OUT = f"{P}/data/processed/carveout_disposal_tracking.json"
 CACHE = f"{P}/data/raw/dart_cache_otrCprInvstmntSttus.json"

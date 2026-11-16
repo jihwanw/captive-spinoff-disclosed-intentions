@@ -1,0 +1,82 @@
+{
+ "generated": "2026-11-16T11:43:09+09:00",
+ "expectations_preregistered": "(2026-11-16, before running): (1) = 0.780 and (2) = 0.708 exactly; (3) in [0.78, 0.88] (removing the late\ndisposals from the negatives, which the signal partly ranks high, should raise it); difference (4) between +0.05 and +0.15 with a 95%\ninterval whose lower bound is above 0 given n_early 196, n_late 71, n_never 145; (5) above 0.5. If the interval covers 0 the ledger\ngrade becomes \"direction only\".",
+ "source": "data/processed/bhar_controls_events_20261025.csv (code/19); timing from code/18 timing()",
+ "sample": {
+  "n": 412,
+  "by_timing": {
+   "early_le1y": 196,
+   "never": 145,
+   "late_ge2y": 71
+  }
+ },
+ "identity_control": {
+  "early_vs_late_or_never": {
+   "auc_raw": 0.77947,
+   "n": 412,
+   "reference_key_early_vs_never": {
+    "n": 412,
+    "share_early": 0.476,
+    "auc": 0.78
+   },
+   "within_0.0015": true
+  },
+  "late_vs_never": {
+   "auc_raw": 0.70826,
+   "n": 216,
+   "reference": {
+    "n": 216,
+    "auc": 0.708
+   },
+   "within_0.0015": true
+  }
+ },
+ "auc": {
+  "early_vs_never": {
+   "auc": 0.828,
+   "n": 341,
+   "n_pos": 196,
+   "n_neg": 145,
+   "boot_ci95": [
+    0.782,
+    0.87
+   ]
+  },
+  "late_vs_never": {
+   "auc": 0.708,
+   "n": 216,
+   "n_pos": 71,
+   "n_neg": 145,
+   "boot_ci95": [
+    0.634,
+    0.776
+   ]
+  },
+  "early_vs_late_or_never": {
+   "auc": 0.779,
+   "n": 412
+  },
+  "early_vs_late": {
+   "auc": 0.68,
+   "n": 267
+  },
+  "difference_early_minus_late_vs_never": {
+   "point": 0.12,
+   "boot_mean": 0.121,
+   "boot_ci95": [
+    0.062,
+    0.182
+   ],
+   "share_le_0": 0.0,
+   "draws": 4000,
+   "seed": 20261116
+  }
+ },
+ "expectation_check": {
+  "identity_both_within_0.0015": true,
+  "early_vs_never_in_0.78_0.88": true,
+  "difference_in_0.05_0.15": true,
+  "ci_lower_above_0": true,
+  "early_vs_late_above_0.5": true
+ }
+}

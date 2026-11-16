@@ -149,6 +149,6 @@ lines = [f"# JIFMA submission package — built {dt.datetime.now():%Y-%m-%d %H:%
 for f in sorted(OUT.iterdir()):
     if f.is_file() and (not f.name.startswith(("PACKAGE_", "_", ".", "main_")) or f.name == "main_author.pdf"): lines.append(f"| {f.name} | {f.stat().st_size:,} | {sha(f)} |")
 lines += ["", "## Identity scan (anonymous files must be clean)", ""] + [f"- {l}: {'CLEAN' if not h else 'HITS ' + str(h)}" for l, h in report]
-lines += ["", f"Archive identifiers on the cover page: tag {ids.get('ArchiveTag')}, version DOI {ids.get('ArchiveVersionDOI')}, concept DOI {ids.get('ArchiveConceptDOI')} — these are the CGIR-era release until the JIFMA release is made; update archive_ids.tex and rebuild before upload."]
+lines += ["", f"Archive identifiers on the cover page: tag {ids.get('ArchiveTag')}, version DOI {ids.get('ArchiveVersionDOI')}, concept DOI {ids.get('ArchiveConceptDOI')} (paper/tex_jifma/archive_ids.tex; if code or results change after this tag, make a new release and rebuild — G37)."]
 (OUT / "PACKAGE_MANIFEST.md").write_text("\n".join(lines) + "\n"); print("\n".join(lines)); print("\nIDENTITY SCAN:", "FAIL" if bad else "PASS")
 sys.exit(1 if bad else 0)

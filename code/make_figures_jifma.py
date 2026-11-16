@@ -27,12 +27,12 @@ def box(x, y, w, h, text, fs=10.5, lw=1.1):
     INSIDE.append((ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=fs, color=DARK, linespacing=1.3), b))
 def label(x, y, text, **kw): LABELS.append(ax.text(x, y, text, fontsize=10, color=GREY, **kw))
 def arrow(x1, y1, x2, y2): ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=13, lw=1.1, color=DARK))
-W, H = 4.4, 1.9; X1, X2, X3 = 0.2, 5.6, 11.0; Y1, Y2 = 5.5, 2.0
+W, H = 4.4, 1.7; X1, X2, X3 = 0.2, 5.6, 11.0; Y1, Y2 = 5.5, 1.4   # H 1.9 -> 1.7 and Y2 2.0 -> 1.4 (2026-11-16) so that the H1 (three-line) and H3b (two-line) labels fit between the rows
 c1, c2, c3 = X1 + W / 2, X2 + W / 2, X3 + W / 2
 box(X1, 9.0, X3 + W - X1, 1.9, "2022 reform (September–December 2022): revised disclosure form, appraisal right, listing review\n"
-    "H4a information — the mandated statements and their reception change; the forecast does not\n"
+    "H4a information — statements appear with the form; forecast unchanged; reception is the package's\n"
     "H4b compensation — the appraisal right is a put, priced at the announcement\n"
-    "H4c deterrence and bonding — binding commitments and the listing review separate intentions", fs=9.5, lw=0.9)
+    "H4c deterrence and bonding — binding commitments separate intentions; listing review untested", fs=9.5, lw=0.9)
 arrow(c2 + 0.9, 9.0, c2 + 0.9, Y1 + H); label(c2 + 1.05, 8.25, "H4a", va="center", ha="left")
 arrow(c3, 9.0, c3, Y1 + H); label(c3 + 0.15, 8.25, "H4c", va="center", ha="left")
 box(X1, Y1, W, H, "Controlling owner's\ncash-flow stake\n(principal–principal)")
@@ -43,9 +43,9 @@ arrow(X2 + W, Y1 + H / 2, X3, Y1 + H / 2); label((X2 + W + X3) / 2, Y1 - 0.15, "
 box(X2, Y2, W, H, "Announcement reaction\n(efficient reading vs\nlimited attention)")
 box(X3, Y2, W, H, "Minority return over\nthe following year")
 arrow(c2, Y1, c2, Y2 + H); label(c2 - 0.2, (Y1 + Y2 + H) / 2, "H3a: announcement pricing;\nH4b: post-reform, rises\nwith appraisal moneyness", va="center", ha="right")
-arrow(c3, Y1, c3, Y2 + H); label(c3 + 0.2, (Y1 + Y2 + H) / 2, "H3b: the loss\narrives with\nthe disposal", va="center", ha="left")
-ax.plot([c1, c1], [Y1, 0.8], color=DARK, lw=1.1); ax.plot([c1, c3], [0.8, 0.8], color=DARK, lw=1.1); arrow(c3, 0.8, c3, Y2)
-label((c1 + c3) / 2, 0.6, "H3c: the one-year loss is concentrated in parents with small controlling blocks", ha="center", va="top")
+arrow(c3, Y1, c3, Y2 + H); label(c3 - 0.2, Y1 - 1.47, "H3b: the one-year loss is\nconcentrated in early disposals", va="top", ha="right")   # reworded 2026-11-16 (focused review r3): no dating of the loss to the disposal
+ax.plot([c1, c1], [Y1, 0.5], color=DARK, lw=1.1); ax.plot([c1, c3], [0.5, 0.5], color=DARK, lw=1.1); arrow(c3, 0.5, c3, Y2)
+label((c1 + c3) / 2, 0.3, "H3c: the one-year loss is larger for parents with small controlling blocks", ha="center", va="top")
 fig.canvas.draw(); rend = fig.canvas.get_renderer()
 for t, b in INSIDE:
     tb, bb = t.get_window_extent(rend), b.get_window_extent(rend)
@@ -55,7 +55,14 @@ for t in LABELS:
     for b in BOXES:
         bb = b.get_window_extent(rend)
         assert not tb.overlaps(bb), f"F1 label overlaps a box: {t.get_text()[:30]!r}"
-    xb = tb.transformed(ax.transData.inverted()); assert xb.x0 >= 0 and xb.x1 <= 16.0, f"F1 label outside the axes: {t.get_text()[:30]!r} {xb}"
+    xb = tb.transformed(ax.transData.inverted()); assert xb.x0 >= 0 and xb.x1 <= 16.0 and xb.y0 >= -0.3, f"F1 label outside the axes: {t.get_text()[:30]!r} {xb}"
+for t in LABELS:   # labels must clear the vertical arrows at c2 and c3 (2026-11-16)
+    xb = t.get_window_extent(rend).transformed(ax.transData.inverted())
+    for cx in (c2, c3):
+        assert not (xb.x0 < cx < xb.x1 and xb.y0 < Y1 and xb.y1 > Y2 + H), f"F1 label crosses an arrow: {t.get_text()[:25]!r}"
+for i, t in enumerate(LABELS):   # labels must not overlap each other either (2026-11-16: the H1 and H3b labels collided when H3b was moved left of its arrow)
+    for u in LABELS[i + 1:]:
+        assert not t.get_window_extent(rend).overlaps(u.get_window_extent(rend)), f"F1 labels overlap: {t.get_text()[:25]!r} / {u.get_text()[:25]!r}"
 fig.savefig(f"{FIG}/F1_framework_jifma.pdf", bbox_inches="tight"); plt.close(fig)
 plt.rcParams.update({"font.family": "serif"})
 
@@ -66,7 +73,7 @@ import numpy as np, pandas as pd
 FD = json.load(open(f"{P}/results/figure_data_20261028.json", encoding="utf-8"))
 ev = pd.read_csv(f"{P}/data/processed/bhar_controls_events_20261025.csv", dtype={"rcept_no": str})
 ev = ev[ev.p_llm.notna() & ev.bhar_madj_p2_p250.notna()]
-groups = [("never", "Retained"), ("late_ge2y", "Disposed after\ntwo or more years"), ("early_le1y", "Disposed\nwithin a year")]
+groups = [("never", "Retained"), ("late_ge2y", "Disposed late\n(two or more\nfiscal years)"), ("early_le1y", "Disposed early\n(division year\nor the next)")]
 data = [ev.loc[ev.timing == g, "p_llm"].dropna().values for g, _ in groups]
 for (g, _), d in zip(groups, data):
     assert len(d) == FD["F2a"][g]["n"] and round(float(np.median(d)), 3) == FD["F2a"][g]["median"], (g, len(d), float(np.median(d)), FD["F2a"][g])
@@ -100,7 +107,9 @@ fig, ax = plt.subplots(figsize=(5.2, 3.3))
 years = [0, 1, 3, 5]; styles = {"low": ("o", "-", "Low signal"), "mid": ("s", "--", "Middle"), "high": ("^", "-.", "High signal")}
 for k, (mk, ls, lab) in styles.items():
     v = KM[k]; ys = [v[f"disposed_by_year_{t}"] * 100 for t in years]
-    ax.plot(years, ys, marker=mk, ls=ls, color=DARK, lw=1.0, ms=4, label=f"{lab} ({v['range'][0]:.2f}–{v['range'][1]:.2f}), n={v['n']}")
+    from decimal import Decimal, ROUND_HALF_UP
+    _r2 = lambda x: str(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))   # same rounding as the table generator (Table 6 Panel B); focused review r7 D3
+    ax.plot(years, ys, marker=mk, ls=ls, color=DARK, lw=1.0, ms=4, label=f"{lab} ({_r2(v['range'][0])}–{_r2(v['range'][1])}), n={v['n']}")
     for t, y in zip(years, ys): ax.annotate(f"{y:.0f}", (t, y), textcoords="offset points", xytext=(0, 5), ha="center", fontsize=7, color=GREY)
 ax.set_xlabel("Fiscal years after the division"); ax.set_ylabel("Share of subsidiaries disposed of (%)"); ax.set_xticks(years); ax.set_ylim(0, 100)
 ax.legend(frameon=False, fontsize=7.5, loc="lower right"); fig.tight_layout(); fig.savefig(f"{FIG}/F7_km_signal.pdf"); plt.close(fig)

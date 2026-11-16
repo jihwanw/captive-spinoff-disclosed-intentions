@@ -1,0 +1,226 @@
+{
+ "generated": "2026-11-16T11:39:59+09:00",
+ "expectations_preregistered": "(2026-11-15, from the half-year counts of CAR events already in results/equity_did_appraisal_put_20261114b.json,\nfilings_by_halfyear_type): captive filings per year after the cutoff between 0.35 and 0.55 of the pre rate; equity filings per year between\n0.7 and 1.5 of the pre rate; captive share of filings falls from about 0.85-0.90 to about 0.60-0.70; Fisher p < 0.01 on the 2 x 2 table.",
+ "population": {
+  "structured_record_captive_or_equity": 358,
+  "listed_parents_matched_to_universe": 354,
+  "by_type": {
+   "captive": 290,
+   "equity": 64
+  },
+  "by_raw_type": {
+   "carve_out": 286,
+   "spin_off": 64,
+   "mixed": 4
+  },
+  "last_filing_date_in_record": "2026-10-12"
+ },
+ "identity_control": {
+  "matches_code32_event_counts": true,
+  "code32": {
+   "('2017+', 'captive')": 290,
+   "('2017+', 'equity')": 64
+  }
+ },
+ "filed_listed_parents_2017_2026": {
+  "n": 354,
+  "counts": {
+   "captive": {
+    "pre": 225,
+    "post": 65,
+    "per_year_pre": 39.2,
+    "per_year_post": 16.1,
+    "rate_ratio_post_over_pre": 0.412
+   },
+   "equity": {
+    "pre": 33,
+    "post": 31,
+    "per_year_pre": 5.7,
+    "per_year_post": 7.7,
+    "rate_ratio_post_over_pre": 1.34
+   }
+  },
+  "exposure_years": {
+   "pre": 5.75,
+   "post": 4.03,
+   "post_end": "2026-10-12"
+  },
+  "captive_share": {
+   "pre": 0.872,
+   "post": 0.677
+  },
+  "fisher_2x2": {
+   "table_rows_captive_equity_cols_pre_post": [
+    [
+     225,
+     65
+    ],
+    [
+     33,
+     31
+    ]
+   ],
+   "odds_ratio": 3.252,
+   "p": 0.0001
+  },
+  "ratio_of_rate_ratios": {
+   "captive_over_equity": 0.307,
+   "log": -1.179,
+   "se_log_poisson": 0.287,
+   "ci95": [
+    0.175,
+    0.54
+   ],
+   "p_wald": 0.0
+  },
+  "by_calendar_year": {
+   "2017": {
+    "captive": 32,
+    "equity": 7
+   },
+   "2018": {
+    "captive": 31,
+    "equity": 8
+   },
+   "2019": {
+    "captive": 33,
+    "equity": 2
+   },
+   "2020": {
+    "captive": 51,
+    "equity": 6
+   },
+   "2021": {
+    "captive": 51,
+    "equity": 6
+   },
+   "2022": {
+    "captive": 36,
+    "equity": 7
+   },
+   "2023": {
+    "captive": 16,
+    "equity": 9
+   },
+   "2024": {
+    "captive": 17,
+    "equity": 6
+   },
+   "2025": {
+    "captive": 13,
+    "equity": 7
+   },
+   "2026": {
+    "captive": 10,
+    "equity": 6
+   }
+  }
+ },
+ "with_three_day_car_2017_2026": {
+  "n": 279,
+  "counts": {
+   "captive": {
+    "pre": 187,
+    "post": 43,
+    "per_year_pre": 32.5,
+    "per_year_post": 10.7,
+    "rate_ratio_post_over_pre": 0.328
+   },
+   "equity": {
+    "pre": 27,
+    "post": 22,
+    "per_year_pre": 4.7,
+    "per_year_post": 5.5,
+    "rate_ratio_post_over_pre": 1.162
+   }
+  },
+  "exposure_years": {
+   "pre": 5.75,
+   "post": 4.03,
+   "post_end": "2026-10-12"
+  },
+  "captive_share": {
+   "pre": 0.874,
+   "post": 0.662
+  },
+  "fisher_2x2": {
+   "table_rows_captive_equity_cols_pre_post": [
+    [
+     187,
+     43
+    ],
+    [
+     27,
+     22
+    ]
+   ],
+   "odds_ratio": 3.543,
+   "p": 0.0003
+  },
+  "ratio_of_rate_ratios": {
+   "captive_over_equity": 0.282,
+   "log": -1.265,
+   "se_log_poisson": 0.333,
+   "ci95": [
+    0.147,
+    0.542
+   ],
+   "p_wald": 0.0001
+  },
+  "by_calendar_year": {
+   "2017": {
+    "captive": 27,
+    "equity": 7
+   },
+   "2018": {
+    "captive": 26,
+    "equity": 6
+   },
+   "2019": {
+    "captive": 22,
+    "equity": 2
+   },
+   "2020": {
+    "captive": 47,
+    "equity": 5
+   },
+   "2021": {
+    "captive": 44,
+    "equity": 5
+   },
+   "2022": {
+    "captive": 28,
+    "equity": 4
+   },
+   "2023": {
+    "captive": 12,
+    "equity": 9
+   },
+   "2024": {
+    "captive": 12,
+    "equity": 5
+   },
+   "2025": {
+    "captive": 8,
+    "equity": 3
+   },
+   "2026": {
+    "captive": 4,
+    "equity": 3
+   }
+  }
+ },
+ "did_sample_reference": {
+  "n": 279,
+  "n_captive": 230,
+  "n_equity": 49,
+  "n_post": 65
+ },
+ "expectation_check": {
+  "captive_rate_ratio_in_0.35_0.55": true,
+  "equity_rate_ratio_in_0.7_1.5": true,
+  "captive_share_pre_in_0.85_0.90": true,
+  "captive_share_post_in_0.60_0.70": true,
+  "fisher_p_lt_0.01": true
+ }
+}

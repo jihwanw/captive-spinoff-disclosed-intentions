@@ -1,0 +1,103 @@
+{
+ "generated": "2026-11-16T15:25:05+09:00",
+ "expectations_preregistered": "(2026-11-16, before running): grouped, fold-contained M3 - M2 increment within +-0.02 of the published +0.091 and\nits cluster-bootstrap 95% interval excluding zero; cv AUCs of every rung within +-0.02 of code/27's (M0 0.587, M1 0.667, M2 0.680, M3 0.770);\nthe repeated-parent share is about 20 percent of events, so grouping should move little.",
+ "sample": {
+  "n": 579,
+  "parents": 474,
+  "parents_with_2plus": 79,
+  "events_of_parents_with_2plus": 184,
+  "share_events_repeated_parent": 0.318
+ },
+ "ladder_grouped": {
+  "M0_financial": {
+   "cv_auc_grouped": 0.5923
+  },
+  "M1_plus_purpose": {
+   "cv_auc_grouped": 0.6694
+  },
+  "M2_plus_mentions": {
+   "cv_auc_grouped": 0.6818
+  },
+  "M3_plus_signal": {
+   "cv_auc_grouped": 0.7718
+  },
+  "increments": {
+   "M1_plus_purpose-M0_financial": {
+    "point": 0.0771,
+    "ci95_cluster_bootstrap_by_parent": [
+     0.0465,
+     0.1099
+    ],
+    "ci95_division_bootstrap": [
+     0.0423,
+     0.1089
+    ]
+   },
+   "M2_plus_mentions-M1_plus_purpose": {
+    "point": 0.0124,
+    "ci95_cluster_bootstrap_by_parent": [
+     -0.0143,
+     0.0392
+    ],
+    "ci95_division_bootstrap": [
+     -0.0113,
+     0.0392
+    ]
+   },
+   "M3_plus_signal-M2_plus_mentions": {
+    "point": 0.09,
+    "ci95_cluster_bootstrap_by_parent": [
+     0.0533,
+     0.1279
+    ],
+    "ci95_division_bootstrap": [
+     0.0523,
+     0.1287
+    ]
+   },
+   "M3_plus_signal-M0_financial": {
+    "point": 0.1795,
+    "ci95_cluster_bootstrap_by_parent": [
+     0.1297,
+     0.2317
+    ],
+    "ci95_division_bootstrap": [
+     0.1274,
+     0.2293
+    ]
+   }
+  },
+  "published_division_level": {
+   "M0_financial": {
+    "cv_auc": 0.587
+   },
+   "M1_plus_purpose": {
+    "cv_auc": 0.667
+   },
+   "M2_plus_mentions": {
+    "cv_auc": 0.6796
+   },
+   "M3_plus_signal": {
+    "cv_auc": 0.7702
+   },
+   "increment_M3_M2": {
+    "point": 0.0906,
+    "ci95": [
+     0.0518,
+     0.1279
+    ]
+   }
+  }
+ },
+ "expectation_check": {
+  "m3_m2_within_0.02_of_published": true,
+  "m3_m2_cluster_ci_excludes_zero": true,
+  "rungs_within_0.02": {
+   "M0_financial": true,
+   "M1_plus_purpose": true,
+   "M2_plus_mentions": true,
+   "M3_plus_signal": true
+  },
+  "repeated_parent_share_about_0.2": false
+ }
+}

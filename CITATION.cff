@@ -6,8 +6,8 @@ authors:
     given-names: Jihwan
     orcid: https://orcid.org/0000-0002-0424-0242
     affiliation: Amazon Web Services, Seoul, Republic of Korea
-version: 2.1-jifma
+version: 2.2-jifma
 doi: 10.5281/zenodo.24220450
-date-released: 2026-11-14
+date-released: 2026-11-16
 license: MIT
 repository-code: https://github.com/jihwanw/captive-spinoff-disclosed-intentions

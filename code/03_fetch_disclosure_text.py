@@ -6,7 +6,7 @@ returns a zip containing the filing XML; we strip tags and keep the text. Output
 """
 import io, json, os, re, html, time, zipfile, configparser, urllib.request, sys
 
-P = "/Users/jihwanw/PhD/Finance/0_pipeline/물적분할-인적분할"
+P = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))   # project root (paper folder moved to 1_submitted/CGIR-captive_spinoffs on 2026-11-03; was an absolute path)
 EVENTS = f"{P}/data/raw/dart_division_decisions_2017_2026.json"
 OUTDIR = f"{P}/data/raw/disclosure_text"; os.makedirs(OUTDIR, exist_ok=True)
 INDEX = f"{P}/data/processed/disclosure_text_index.json"

@@ -75,7 +75,7 @@ WHITELIST_PATTERNS = [   # applied in order: multi-character constants first, si
     # 2026-11-13: pre-registered bands quoted in Section 3.5 (expectations_preregistered of validity_bias_audit_20261111.json and protection_block_20261110.json)
     r"than the 0\.15 we had allowed", r"the value below 0\.40 we expected",
     r"between 15 and 25 October 2026",   # model run dates (judgment files written 2026-10-15 .. 10-25; WINNING_MEMO entries of those dates)
-    r"\bcolumns? \d{1,2}\b",   # column references to the table of the same section ("column 7", "columns 2 and 3"); the numbers are column labels, not statistics
+    r"\b(columns?|rows?|col\.~?) ?\d{1,2}\b",   # column and row references ("column 7", "col.~7", "rows 10--12") to the table of the same section ("column 7", "columns 2 and 3"); the numbers are column labels, not statistics
     r"\b(19|20)\d{2}--(19|20)\d{2}\b", r"\b(19|20)\d{2}\b",            # year ranges and years
     r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b",   # dates
     r"\b99\.5\b", r"\b60,000\b", r"\b10,000\b", r"\b100\b", r"\b250\b", r"\b130\b", r"\b90\b", r"\b50\b", r"\b31\b",   # method constants stated in Section 3 / table notes
@@ -87,6 +87,7 @@ WHITELIST_PATTERNS = [   # applied in order: multi-character constants first, si
 def prose_only(t):
     t = strip_math(t)
     t = re.sub(r"\\includegraphics(?:\[[^\]]*\])?\{[^}]*\}", " ", t)   # figure files and their width options
+    t = re.sub(r"\\renewcommand\{\\arraystretch\}\{[0-9.]+\}", " ", t)   # table row-height factor (layout constant, 2026-11-16)
     t = re.sub(r"\\(?:cite[A-Za-z]*|ref|label|input|texttt)\{[^}]*\}", " ", t)
     t = re.sub(r"\\[A-Za-z]+(?:\{\})?", " ", t)             # macros and commands
     t = re.sub(r"\\begin\{[^}]*\}|\\end\{[^}]*\}|\[htbp\]", " ", t)
