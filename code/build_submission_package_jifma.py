@@ -138,7 +138,9 @@ for zname in (bundle, rep):
         for n in z.namelist():
             if n.endswith((".pdf", ".png", ".parquet", ".sty")): continue
             s = z.read(n).decode("utf-8", "ignore")
-            ident_set = IDENT if not n.endswith((".json", ".jsonl", ".csv")) else [x for x in IDENT if x not in ("KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "Amazon Web Services")]
+            # the archive's code must name the API it calls (boto3 bedrock-runtime), so the platform name is not an identifier there; it is one in the manuscript files
+            ident_set = [x for x in IDENT if x not in ("Amazon Bedrock", "Bedrock")]
+            if n.endswith((".json", ".jsonl", ".csv")): ident_set = [x for x in ident_set if x not in ("KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "Amazon Web Services")]
             h = [x for x in ident_set if x.lower() in s.lower()]
             if h: hits_all[n] = h
         report.append((zname.name + " members", hits_all))
