@@ -19,7 +19,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parent.parent
 TEX = P / "paper/tex_jifma"; TAB = P / "paper/tables"; FIG = P / "paper/figures"; OUT = P / "paper/submission_build_jifma"
 WORK = OUT / "docx_work"; WORK.mkdir(parents=True, exist_ok=True)
-IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "0000-0002-0424-0242", "Nari Kim", "Kim, N", "nari.kim", "Korea Institute of Procurement", "0009-0008-9667-622X", "김나리", "KAIST", "Korea University", "우지환"]
+IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "Amazon Bedrock", "Bedrock", "0000-0002-0424-0242", "Nari Kim", "Kim, N", "nari.kim", "Korea Institute of Procurement", "0009-0008-9667-622X", "김나리", "KAIST", "Korea University", "우지환"]
 
 
 def read(p): return Path(p).read_text(encoding="utf-8")

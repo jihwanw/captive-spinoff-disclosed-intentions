@@ -24,7 +24,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parent.parent
 TEX = P / "paper/tex_jifma"; BIB = P / "paper/tex"; TAB = P / "paper/tables"; FIG = P / "paper/figures"; OUT = P / "paper/submission_build_jifma"; SRC = OUT / "src"
 OUT.mkdir(exist_ok=True)
-IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "0000-0002-0424-0242", "Nari Kim", "Kim, N", "nari.kim", "Korea Institute of Procurement", "0009-0008-9667-622X", "김나리", "KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "우지환"]
+IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "Amazon Bedrock", "Bedrock", "0000-0002-0424-0242", "Nari Kim", "Kim, N", "nari.kim", "Korea Institute of Procurement", "0009-0008-9667-622X", "김나리", "KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "우지환"]
 PDFLATEX = ["pdflatex", "-interaction=nonstopmode"]
 SUBMISSION_DATE = os.environ.get("SUBMISSION_DATE", "DATE_TO_BE_SET")   # set when the user submits (planned 2027 Q1); the letter is not dated before that
 
