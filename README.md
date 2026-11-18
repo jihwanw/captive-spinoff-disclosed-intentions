@@ -1,6 +1,6 @@
 # Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs
 
-Replication archive for the manuscript of that title (single author). The manuscript was submitted to *Corporate Governance: An International Review* on 31 October 2026 (desk decision 10 November 2026, no external review) and is being prepared, in a substantially extended form, for submission to the *Journal of International Financial Management & Accounting* (`paper/tex_jifma/`; see "Version 2" below).
+Replication archive for the manuscript of that title by Nari Kim (Korea Institute of Procurement) and Jihwan Woo (Amazon Web Services; corresponding author). Releases up to `v2.1-jifma` list the corresponding author alone; the second author was added to the archive metadata with `v2.2-jifma`. The manuscript was submitted to *Corporate Governance: An International Review* on 31 October 2026 (desk decision 10 November 2026, no external review) and is being prepared, in a substantially extended form, for submission to the *Journal of International Financial Management & Accounting* (`paper/tex_jifma/`; see "Version 2" below).
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24220450.svg)](https://doi.org/10.5281/zenodo.24220450)
 
 Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/10.5281/zenodo.24220450. Previous JIFMA state: `v2.0-jifma`, https://doi.org/10.5281/zenodo.24136702. CGIR submission state: `v1.2-submission`, https://doi.org/10.5281/zenodo.23890412. Previous version: `v1.1-submission`, https://doi.org/10.5281/zenodo.23721406. Concept DOI (resolves to the latest version): https://doi.org/10.5281/zenodo.23660635.
@@ -13,7 +13,7 @@ Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/
 | `results/` | Every results file the manuscript reads (`*_2026102x.json`), the per-filing language-model judgments (`llm_judge*/`, `ownership_llm/`, `subsidiary_status_llm/`, JSONL with verbatim evidence quotes), and the label-reconciliation outputs. |
 | `data/processed/` | Outcome labels per carve-out (`carveout_disposal_tracking_v4.json` for 2017–2026, `carveout_disposal_tracking_2001_2016.json`), the event lists, pre-announcement ownership (`ownership_pre_event_all.json`), the event-level analysis file (`bhar_controls_events_20261025.csv`) and the event-study metadata. |
 | `data/raw/` | The two division-filing lists retrieved from DART (structured record 2017–2026; title-filtered list 2001–2016). |
-| `data/external/` | Monthly Korean five-factor returns constructed by the author (`factors_monthly_kr_ff5.csv`) with the construction methodology and compliance notes. |
+| `data/external/` | Monthly Korean five-factor returns constructed by the authors (`factors_monthly_kr_ff5.csv`) with the construction methodology and compliance notes. |
 | `paper/` | LaTeX sources of the manuscript and the Supporting Information, the generated tables and figures, and the bibliography. `make_figures_cgir.py` writes the plotted numbers to `results/figure_data_<date>.json`. |
 | `literature/` | The literature search records and the anchor numbers transcribed from Kang & Lee (2025) with their table/footnote sources. |
 
