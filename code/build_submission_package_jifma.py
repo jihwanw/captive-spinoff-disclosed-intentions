@@ -24,7 +24,7 @@ from pathlib import Path
 P = Path(__file__).resolve().parent.parent
 TEX = P / "paper/tex_jifma"; BIB = P / "paper/tex"; TAB = P / "paper/tables"; FIG = P / "paper/figures"; OUT = P / "paper/submission_build_jifma"; SRC = OUT / "src"
 OUT.mkdir(exist_ok=True)
-IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "0000-0002-0424-0242", "KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "우지환"]
+IDENT = ["Jihwan", "Woo, J", "jihwan", "jihwanw", "Amazon Web Services", "0000-0002-0424-0242", "Nari Kim", "Kim, N", "nari.kim", "Korea Institute of Procurement", "0009-0008-9667-622X", "김나리", "KAIST", "Korea University", "Shinhan", "KakaoBank", "Samsung Electronics", "우지환"]
 PDFLATEX = ["pdflatex", "-interaction=nonstopmode"]
 SUBMISSION_DATE = os.environ.get("SUBMISSION_DATE", "DATE_TO_BE_SET")   # set when the user submits (planned 2027 Q1); the letter is not dated before that
 
@@ -113,13 +113,13 @@ with tempfile.TemporaryDirectory() as td:
 
 # ---- 5. anonymized replication archive for review
 repo = P / "replication_repo"
-SCRUB = [(re.escape(x), "[redacted]") for x in ("jihwan.woo@gmail.com", "Jihwan Woo", "jihwanw", "Woo, Jihwan", "0000-0002-0424-0242", "Amazon Web Services, Seoul, Republic of Korea", "Amazon Web Services")]
+SCRUB = [(re.escape(x), "[redacted]") for x in ("jihwan.woo@gmail.com", "Jihwan Woo", "jihwanw", "Woo, Jihwan", "0000-0002-0424-0242", "Amazon Web Services, Seoul, Republic of Korea", "Amazon Web Services", "nari.kim@kakao.com", "Nari Kim", "Kim, Nari", "0009-0008-9667-622X", "Korea Institute of Procurement")]
 rep = OUT / "05_Replication_Archive_anonymized.zip"
 with zipfile.ZipFile(rep, "w", zipfile.ZIP_DEFLATED) as z:
     for f in sorted(repo.rglob("*")):
         if not f.is_file() or ".git" in f.parts or "__pycache__" in f.parts: continue
         rel = f.relative_to(repo).as_posix()
-        if rel in ("CITATION.cff", ".zenodo.json", "LICENSE") or rel.startswith("code/build_submission_package"): continue
+        if rel in ("CITATION.cff", ".zenodo.json", "LICENSE") or rel.startswith("code/build_"): continue   # builder files (they carry the identity lists)
         if f.suffix in (".py", ".md", ".tex", ".bib", ".txt", ".json", ".jsonl", ".csv", ".cff", ".yml", ".yaml"):
             s = f.read_text(errors="ignore")
             for pat, repl in SCRUB: s = re.sub(pat, repl, s)
