@@ -90,7 +90,7 @@ def main(out_path):
         inner = m.group(1); lm = re.search(r"\\label\{([^}]+)\}", inner)
         num = lab[lm.group(1)] if lm else None
         inner = re.sub(r"\\label\{[^}]+\}", "", inner).strip()
-        return "\n\\[ " + inner + (f" \\qquad ({num}) " if num else " ") + "\\]\n"
+        return "\n\\[ " + inner + " \\]\n" + (f"\nEQNUMTOKEN{num}\n" if num else "")   # the marker paragraph becomes the right-aligned number in Word
     body = re.sub(r"\\begin\{equation\}(.*?)\\end\{equation\}", eq, body, flags=re.S)
     body = re.sub(r"\\label\{[^}]+\}", "", body)
     # --- section numbers in headings (pandoc's docx writer leaves headings unnumbered)
@@ -127,6 +127,8 @@ def main(out_path):
     # --- the abstract heading and keywords block are in sec0; the title goes through \title/\maketitle
     title = re.search(r"\\title\{([^}]+)\}", main_tex).group(1)
     macros = strip_comments(read(TAB / "numbers.tex"))
+    for a, b in (("$-$", "\u2212"), ("$<$", "<"), ("$>$", ">"), ("$\\le$", "\u2264"), ("$\\ge$", "\u2265"), ("$\\times$", "\u00d7")):
+        macros = macros.replace(a, b)   # macro values carry the same inline-math fragments as the body
     doc = ("\\documentclass{article}\n\\usepackage{amsmath}\\usepackage{graphicx}\\usepackage{booktabs}\\usepackage{array}\n"
            + macros + "\n\\newcommand{\\captive}{captive spin-off}\n"
            + f"\\title{{{title}}}\n\\begin{{document}}\n\\maketitle\n" + body
@@ -162,12 +164,13 @@ def main(out_path):
                     if rf.get(qn(k)) is not None: del rf.attrib[qn(k)]
         except Exception: pass
     from docx.shared import RGBColor
-    for name, size in (("Normal", 12), ("Body Text", 12), ("First Paragraph", 12), ("Compact", 12), ("Title", 14), ("Heading 1", 12), ("Heading 2", 12), ("Heading 3", 12), ("Abstract", 12), ("Bibliography", 11)):
+    for name, size in (("Normal", 12), ("Body Text", 12), ("First Paragraph", 12), ("Compact", 12), ("Title", 14), ("Heading 1", 12), ("Heading 2", 12), ("Heading 3", 12), ("Abstract", 12), ("Bibliography", 12), ("Footnote Text", 10)):
         try:
             st = d.styles[name]; st.font.size = Pt(size); st.font.color.rgb = RGBColor(0, 0, 0)
             if name.startswith("Heading") or name == "Title": st.font.bold = True
         except KeyError: pass
     for sec in d.sections:
+        sec.page_width, sec.page_height = Inches(8.5), Inches(11)   # Letter, stated explicitly (Word would otherwise take the locale default)
         sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Inches(1)
         # page number in the footer
         fp = sec.footer.paragraphs[0] if sec.footer.paragraphs else sec.footer.add_paragraph(); fp.alignment = 1
@@ -206,6 +209,61 @@ def main(out_path):
             p.paragraph_format.line_spacing_rule = WD_LINE_SPACING.SINGLE; p.paragraph_format.space_before = Pt(6); p.paragraph_format.space_after = Pt(6)
             if p.text.startswith("Note."):
                 for rn in p.runs: rn.font.size = Pt(10)
+    # numbered display equations: a borderless three-column table keeps the equation centred in display style and the number flush right
+    import copy
+    M = "http://schemas.openxmlformats.org/officeDocument/2006/math"
+    def cell(width_tw, para):
+        tc = OxmlElement("w:tc"); tcPr = OxmlElement("w:tcPr"); w_ = OxmlElement("w:tcW"); w_.set(qn("w:w"), str(width_tw)); w_.set(qn("w:type"), "dxa"); tcPr.append(w_)
+        tcb = OxmlElement("w:tcBorders")   # pandoc's default table style draws a rule under the first row; cell borders override it
+        for side in ("top", "left", "bottom", "right"):
+            b = OxmlElement(f"w:{side}"); b.set(qn("w:val"), "nil"); tcb.append(b)
+        tcPr.append(tcb)
+        va = OxmlElement("w:vAlign"); va.set(qn("w:val"), "center"); tcPr.append(va); tc.append(tcPr); tc.append(para); return tc
+    def single_spaced(ppr):
+        for e in ppr.findall(qn("w:spacing")): ppr.remove(e)
+        sp = OxmlElement("w:spacing"); sp.set(qn("w:line"), "240"); sp.set(qn("w:lineRule"), "auto"); sp.set(qn("w:before"), "120"); sp.set(qn("w:after"), "120"); ppr.append(sp)
+    def plain_para(text, jc):
+        pp = OxmlElement("w:p"); ppr = OxmlElement("w:pPr"); j = OxmlElement("w:jc"); j.set(qn("w:val"), jc); ppr.append(j); single_spaced(ppr); pp.append(ppr)
+        if text:
+            r = OxmlElement("w:r"); tx = OxmlElement("w:t"); tx.text = text; r.append(tx); pp.append(r)
+        return pp
+    n_eq = 0
+    for p in list(d.paragraphs):
+        m = re.fullmatch(r"EQNUMTOKEN(\d+)", p.text.strip())
+        if not m: continue
+        num = m.group(1); mp = p._p.getprevious()
+        while mp is not None and mp.find(".//{%s}oMathPara" % M) is None: mp = mp.getprevious()
+        assert mp is not None, f"no display equation before marker {num}"
+        for r in mp.iter("{%s}r" % M):   # equation runs at the body size
+            rpr = r.find(qn("w:rPr"))
+            if rpr is None: rpr = OxmlElement("w:rPr"); r.insert(0, rpr)
+            for tag in ("w:sz", "w:szCs"):
+                e = rpr.find(qn(tag))
+                if e is None: e = OxmlElement(tag); rpr.append(e)
+                e.set(qn("w:val"), "24")
+        ppr = mp.find(qn("w:pPr"))
+        if ppr is None: ppr = OxmlElement("w:pPr"); mp.insert(0, ppr)
+        single_spaced(ppr)
+        tbl = OxmlElement("w:tbl"); tblPr = OxmlElement("w:tblPr")
+        tw = OxmlElement("w:tblW"); tw.set(qn("w:w"), "9360"); tw.set(qn("w:type"), "dxa"); tblPr.append(tw)
+        lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+        bd = OxmlElement("w:tblBorders")
+        for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+            b = OxmlElement(f"w:{side}"); b.set(qn("w:val"), "nil"); bd.append(b)
+        tblPr.append(bd)
+        look = OxmlElement("w:tblLook")
+        for k, v in (("w:firstRow", "0"), ("w:lastRow", "0"), ("w:firstColumn", "0"), ("w:lastColumn", "0"), ("w:noHBand", "1"), ("w:noVBand", "1"), ("w:val", "0000")): look.set(qn(k), v)
+        tblPr.append(look); tbl.append(tblPr)
+        grid = OxmlElement("w:tblGrid")
+        for wdt in (720, 7920, 720):
+            gc = OxmlElement("w:gridCol"); gc.set(qn("w:w"), str(wdt)); grid.append(gc)
+        tbl.append(grid)
+        tr = OxmlElement("w:tr"); trPr = OxmlElement("w:trPr"); trPr.append(OxmlElement("w:cantSplit")); tr.append(trPr)
+        parent = mp.getparent(); idx = list(parent).index(mp); parent.remove(mp)
+        tr.append(cell(720, plain_para("", "left"))); tr.append(cell(7920, mp)); tr.append(cell(720, plain_para(f"({num})", "right")))
+        tbl.append(tr); parent.insert(idx, tbl)
+        p._p.getparent().remove(p._p); n_eq += 1
+    assert n_eq == len(re.findall(r"EQNUMTOKEN\d+", body)), (n_eq, "equation markers")
     cp = d.core_properties; cp.author = ""; cp.last_modified_by = ""; cp.comments = ""; cp.title = title; cp.subject = ""; cp.keywords = ""
     d.save(str(out_path))
 
@@ -222,7 +280,7 @@ def main(out_path):
     not_in_docx = [m for m in body_macros if plain(used[m]) not in txt and plain(used[m]).replace("−", "-") not in txt]
     with zipfile.ZipFile(out_path) as z: xml = " ".join(z.read(n).decode("utf-8", "ignore") for n in z.namelist() if n.endswith(".xml"))
     ident = [x for x in IDENT if x.lower() in xml.lower()]
-    n_tables, n_figs = len(d.tables), len(d.inline_shapes)
+    n_tables, n_figs = len([t for t in d.tables if t._tbl.tblPr.find(qn("w:tblLayout")) is None]), len(d.inline_shapes)
     report = {"pages_pdf": int(re.search(r"Pages:\s+(\d+)", subprocess.run(["pdfinfo", str(OUT / "01_Main_Manuscript_anonymous.pdf")], capture_output=True, text=True).stdout).group(1)),
               "docx_words": len(re.findall(r"[A-Za-z][A-Za-z\-']*", txt)), "pdf_words": len(re.findall(r"[A-Za-z][A-Za-z\-']*", pdf_txt)),
               "tables": n_tables, "figures": n_figs, "macros_in_body": len(body_macros), "macro_values_missing_in_docx": not_in_docx,
