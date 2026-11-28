@@ -93,7 +93,11 @@ for src, dst in (("cover_page.md", "02_Title_Page.docx"), ("cover_letter.md", "0
 
 # ---- 4. flat LaTeX bundle (main.tex at the root; ../tables, ../figures, ../tex paths rewritten; anon + endfloat switches set as submitted)
 bundle = OUT / "01_Main_Manuscript_LaTeX.zip"
-def flat(s): return s.replace("../tables/", "").replace("../figures/", "").replace("../tex/", "")
+def resolve_anon(s):
+    """Resolve \ifanon ... \else ... \fi to the anonymous branch so that the editable source carries no author-identifying text (2026-11-28)."""
+    s = re.sub(r"\\ifanon(.*?)\\else(.*?)\\fi", lambda mm: mm.group(1), s, flags=re.S)
+    return re.sub(r"\\ifanon(.*?)\\fi", lambda mm: mm.group(1), s, flags=re.S)
+def flat(s): return resolve_anon(s).replace("../tables/", "").replace("../figures/", "").replace("../tex/", "")
 sec_text = "".join(f.read_text() for f in TEX.glob("sec*.tex")) + (TEX / "tab_theory_hyp_mde.tex").read_text() + (TEX / "main.tex").read_text()
 used_tables = set(re.findall(r"\\input\{\.\./tables/([A-Za-z_]+)\}", sec_text))
 used_figs = set(re.findall(r"\{\.\./figures/([A-Za-z0-9_]+\.pdf)\}", sec_text))
@@ -102,7 +106,7 @@ with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED) as z:
         if f.name in ("supplement.tex", "sec9_availability.tex", "main_build.tex"): continue
         s = f.read_text()
         if f.name == "main.tex":
-            s = s.replace("\\newif\\ifinlinefloats\\inlinefloatstrue", "\\newif\\ifinlinefloats\\inlinefloatsfalse").replace("\\ifanon\\else\\input{sec9_availability}\\fi", "")
+            s = s.replace("\\newif\\ifinlinefloats\\inlinefloatstrue", "\\newif\\ifinlinefloats\\inlinefloatsfalse").replace("\\ifanon\\else\\input{sec9_availability}\\fi", "").replace("\\newif\\ifanon\\anontrue   % the package builder sets \\anonfalse for the author copy", "\\newif\\ifanon\\anontrue")
         if f.name == "archive_ids.tex":
             z.writestr(f.name, "\\newcommand{\\ArchiveTag}{(see title page)}\n\\newcommand{\\ArchiveVersionDOI}{(see title page)}\n\\newcommand{\\ArchiveConceptDOI}{(see title page)}\n"); continue
         z.writestr(f.name, flat(s))
@@ -139,6 +143,10 @@ report = []
 def scan_text(label, s): hits = sorted({x for x in IDENT if x.lower() in s.lower()}); report.append((label, hits))
 scan_text("01_Main_Manuscript_anonymous.pdf text", pdftext(anon_pdf)); scan_text("01_Main_Manuscript_anonymous.pdf metadata", pdfinfo(anon_pdf))
 scan_text("04_Supporting_Information.pdf text", pdftext(OUT / "04_Supporting_Information.pdf")); scan_text("04_Supporting_Information.pdf metadata", pdfinfo(OUT / "04_Supporting_Information.pdf"))
+# In the code archive the API platform and its region are method facts, not author identifiers (decision of 2026-11-16, replication_repo commit 8e3aeaf, kept here);
+# "KAIST" occurs inside a filing text quoted in a model's judgment file; "zenodo" survives as the host name after every DOI has been redacted.
+ALLOWED_IN_ARCHIVE = {"Amazon Bedrock", "Bedrock", "us-east-1", "KAIST", "zenodo"}
+allowed_hits = {}
 for zname in (bundle, rep):
     with zipfile.ZipFile(zname) as z:
         hits_all = {}
@@ -147,8 +155,11 @@ for zname in (bundle, rep):
             s = z.read(n).decode("utf-8", "ignore")
             for x in IDENT:
                 if x.lower() in s.lower(): hits_all.setdefault(x, []).append(n)
+        if zname is rep:
+            allowed_hits = {k: v for k, v in hits_all.items() if k in ALLOWED_IN_ARCHIVE}; hits_all = {k: v for k, v in hits_all.items() if k not in ALLOWED_IN_ARCHIVE}
         report.append((zname.name, sorted(hits_all)))
         if hits_all: (OUT / f"identity_hits_{zname.stem}.json").write_text(json.dumps(hits_all, indent=1, ensure_ascii=False))
+        elif (OUT / f"identity_hits_{zname.stem}.json").exists(): (OUT / f"identity_hits_{zname.stem}.json").unlink()
 
 # ---- 7. merged tex for the gate
 merged = (TEX / "main.tex").read_text()
@@ -167,7 +178,7 @@ for f in sorted(OUT.iterdir()):
     if f.is_file() and f.suffix in (".pdf", ".zip", ".docx"): lines.append(f"| {f.name} | {f.stat().st_size:,} | {sha(f)} |")
 lines += ["", "## Identity scan (anonymous files)", "", "| File | Hits |", "|---|---|"] + [f"| {a} | {', '.join(b) if b else 'none'} |" for a, b in report]
 clean = all(not b for a, b in report)
-lines += ["", f"Identity scan: {'PASS' if clean else 'FAIL — see identity_hits_*.json'}", "", "Research Exchange slots: Main Document = 01 (LaTeX zip + PDF); Title Page = 02; Cover Letter = 03 (editors only); Supporting Information = 04 (published with the article); Additional File for reviewers = 05; Figures = 06, 07 (also in the main document)."]
+lines += ["", f"Identity scan: {'PASS' if clean else 'FAIL — see identity_hits_*.json'}", f"Allowed hits in the review archive (method facts, not identifiers): {', '.join(f'{k} ({len(v)} files)' for k, v in sorted(allowed_hits.items())) or 'none'}", "", "Research Exchange slots: Main Document = 01 (LaTeX zip + PDF); Title Page = 02; Cover Letter = 03 (editors only); Supporting Information = 04 (published with the article); Additional File for reviewers = 05; Figures = 06, 07 (also in the main document)."]
 (OUT / "PACKAGE_MANIFEST.md").write_text("\n".join(lines) + "\n")
 print("\n".join(lines))
 if not clean: raise SystemExit("identity scan failed")

@@ -305,34 +305,36 @@
   "required": true,
   "repo_path": "/Users/jihwanw/PhD/Finance/1_submitted/CGIR-captive_spinoffs/replication_repo",
   "readme_path": "README.md",
-  "results_release": "v2.1-jifma",
-  "archive_release": "v3.0-mde (pending — created from EC2 with the author's approval at step 5)",
-  "version_doi": "",
+  "results_release": "v3.0-mde",
+  "archive_release": "v3.0-mde",
+  "version_doi": "10.5281/zenodo.24621178",
   "concept_doi": "10.5281/zenodo.23660635",
   "tracked_paths": [
    "code/"
   ],
   "allowed_between_releases": [
-   "README.md",
-   "CITATION.cff",
    ".zenodo.json",
-   "paper/*",
-   "paper/**",
+   "CITATION.cff",
+   "README.md",
+   "code/build_submission_package_mde.py",
+   "code/sync_replication_repo_mde.py",
    "docs/*",
-   "docs/**"
+   "docs/**",
+   "paper/*",
+   "paper/**"
   ],
   "current_public_title": "Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs",
   "former_title_history_allowed": true,
   "public_metadata": {
-   "github_checked_date": "2026-11-14",
-   "zenodo_checked_date": "2026-11-14",
-   "zenodo_version": "2.1-jifma",
-   "zenodo_version_as_displayed": "v2.1-jifma",
-   "zenodo_file": "jihwanw/captive-spinoff-disclosed-intentions-v2.1-jifma.zip",
+   "github_checked_date": "2026-11-28",
+   "zenodo_checked_date": "2026-11-28",
+   "zenodo_version": "3.0-mde",
+   "zenodo_version_as_displayed": "v3.0-mde",
+   "zenodo_file": "captive-spinoff-disclosed-intentions-v3.0-mde.zip",
    "zenodo_title": "Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs — replication archive",
    "title_matches": true,
    "doi_matches": true,
-   "verification": "GitHub: commit 241721c pushed and release v2.1-jifma created from EC2 ec2-vla 2026-11-14 21:21-21:22 KST (gh api commits/main sha 241721c, 2026-11-14T12:21:20Z; tags list shows v2.1-jifma). Zenodo public API records/24220450 2026-11-14 21:24 KST: doi 10.5281/zenodo.24220450, conceptdoi 10.5281/zenodo.23660635, version v2.1-jifma, one file (6,084,526 bytes), title identical, creator ORCID 0000-0002-0424-0242, licence MIT; doi.org resolves (302 to zenodo.org/doi/10.5281/zenodo.24220450)."
+   "verification": "GitHub: commit dbeadd5 pushed and tag v3.0-mde created from EC2 ec2-vla 2026-11-28 15:37 KST (gh api commits/main sha dbeadd5, 2026-11-28T06:37:14Z; tags list shows v3.0-mde); release created 15:38 KST (releases/tag/v3.0-mde). The Zenodo–GitHub webhook returned HTTP 401 for the release events (hook 703334031; the user's Zenodo–GitHub connection needs re-authorisation in a browser), so the version was deposited through the Zenodo REST API with the user's token: new version of concept 10.5281/zenodo.23660635, file captive-spinoff-disclosed-intentions-v3.0-mde.zip (6,696,126 bytes, md5 1ff567ad0ebf25de92b2b1b8a82ef234 = the GitHub tag archive of v3.0-mde), metadata from .zenodo.json plus version v3.0-mde, publication date 2026-11-28 and isSupplementTo github.com/jihwanw/captive-spinoff-disclosed-intentions/tree/v3.0-mde; published 15:44:57 KST → DOI 10.5281/zenodo.24621178 (records/24621178: conceptdoi 23660635, version v3.0-mde, creators ORCID 0009-0008-9667-622X and 0000-0002-0424-0242, licence MIT; doi.org 302 to zenodo.org/doi/10.5281/zenodo.24621178)."
   },
   "release_history": [
    {
@@ -368,9 +370,14 @@
     "tag": "v3.0-mde",
     "doi": "(pending)",
     "note": "MDE realignment (2026-11-24/25): decision model + numerical check (44), wild cluster bootstrap (40), Oster/sensemakr bounds (41), within-year permutation (42), Holm adjustment (43), identification table generator (make_tables_mde), MDE manuscript (paper/tex_mde)"
+   },
+   {
+    "tag": "v3.0-mde",
+    "doi": "10.5281/zenodo.24621178",
+    "note": "MDE manuscript state: results code changed since v2.1-jifma (33 corrected; 40–51 added; 44 model check), so results_release and archive_release coincide. Deposited through the Zenodo API because the GitHub webhook returned 401."
    }
   ],
-  "allowed_between_releases_note": "code/make_figures_cgir.py added 2026-11-03: the only change between v1.1-submission and v1.2-submission is the Figure 1 conceptual-framework layout (lines 28-48: figure size, box geometry, arrow routing); Figure 1 has no data, and the F2-F6 code and results/figure_data_20261028.json (apart from its generation timestamp) are unchanged. Not results code. results/figure_data_20261028.json added 2026-11-03: between v1.1-submission and v1.2-submission only the \"generated\" timestamp key differs (2026-10-28 15:01:54 -> 15:36:07; verified by a key-sorted JSON diff); every data value is identical, so Figures 2-6 are unchanged.",
+  "allowed_between_releases_note": "The two scripts added on 2026-11-28 package and copy files (submission zip/docx, repo sync); they compute no number and generate no table or macro. Their post-tag fix (anon-branch resolution in the LaTeX bundle; archive scan rules) is committed after the v3.0-mde tag without a new release.",
   "pending_release_note": "v3.0-mde must contain code/40_wild_cluster_bootstrap.py, 41_oster_sensemakr_bounds.py, 42_permutation_falsification.py, 43_multiple_testing.py, 44_model_check_mde.py, make_numbers_rigor_mde.py, make_numbers_model_mde.py, make_tables_mde.py, _merge_sections_mde.py, the paper/tex_mde sources and results/*_mde.json; the version DOI goes into paper/tex_mde/archive_ids.tex; the audit FAILS on the archive items until then (expected)."
  },
  "notes_mde": "Manifest for the MDE manuscript (paper/tex_mde). Section and table numbers follow the MDE document: §4 Data and measurement (4.1 sample, 4.2 signal, 4.3 returns), §6 Results (6.1–6.4); Tables 3 sample, 4 definitions (short form), 5 identification, 6 gate1, 7 block, 8 returns, 9 reform, 10–11 ledgers; Table S9 definitions in full. The JIFMA manifest (EDITORIAL_DEFINITION_ARCHIVE_JIFMA.json) is kept for the v2.1-jifma state."
