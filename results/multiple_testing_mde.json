@@ -1,0 +1,305 @@
+{
+ "generated": "2026-11-28T12:18:51",
+ "expectations_preregistered": "(written 2026-11-25 before the first run):\n  H3  survive Holm at 5 %: rank slope b_Y (0.004), early\u2212never MW (0.001), low-vs-high medians (<0.001); the announcement slope b_A (0.041) does not\n      (adjusted p > 0.10) \u2014 H3(a) then rests on its sign ('does not fall'), which is what the hypothesis states\n  H2  signal on block (0.013) survives Holm within its family of three\n  H4  survive: filing counts (<0.001) and the DiD (0.003); soft vs none Fisher (0.008) adjusted in [0.04, 0.10]; soft vs none MW (0.023) and the\n      21-day put slope (0.033) do not survive\n  [2026-11-28: the protection-block classification was corrected (code/33: longest block, form-change prefix, \uc591\ub3c4); soft vs none Fisher is now\n   0.016 printed / 0.128 adjusted and MW 0.020 / 0.14, so neither H4c contrast survives Holm; the 2026-11-24 range check is kept and fails]",
+ "source": "paper/tables/numbers.tex (generated from results/*.json by make_tables_jifma.py)",
+ "families": {
+  "H2_ownership": {
+   "m": 3,
+   "tests": [
+    {
+     "test": "signal on block",
+     "source_macro": "\\ScoreOnBlockP",
+     "p_printed": 0.013,
+     "upper_bound_input": false,
+     "p_holm": 0.039,
+     "q_bh": 0.039,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "disposal on block",
+     "source_macro": "\\BlockOnDisposedP",
+     "p_printed": 0.474,
+     "upper_bound_input": false,
+     "p_holm": 0.948,
+     "q_bh": 0.588,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "disposal on block given signal",
+     "source_macro": "\\BlockOnDisposedWithScoreP",
+     "p_printed": 0.588,
+     "upper_bound_input": false,
+     "p_holm": 0.948,
+     "q_bh": 0.588,
+     "survives_holm_5pct": false
+    }
+   ]
+  },
+  "H3_market": {
+   "m": 10,
+   "tests": [
+    {
+     "test": "announcement slope b_A",
+     "source_macro": "\\AnnSYearFEP",
+     "p_printed": 0.041,
+     "upper_bound_input": false,
+     "p_holm": 0.287,
+     "q_bh": 0.1025,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "rank slope b_Y (spec 3, column 1, HC1)",
+     "source_macro": "\\RankSpecThreeP",
+     "p_printed": 0.004,
+     "upper_bound_input": false,
+     "p_holm": 0.032,
+     "q_bh": 0.0133,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "level slope (market-adjusted BHAR)",
+     "source_macro": "\\BenchMarketAdjustedPaperLevelP",
+     "p_printed": 0.283,
+     "upper_bound_input": false,
+     "p_holm": 0.78,
+     "q_bh": 0.3144,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "early \u2212 never, MW",
+     "source_macro": "\\BenchMarketAdjustedPaperEarlyNeverP",
+     "p_printed": 0.001,
+     "upper_bound_input": false,
+     "p_holm": 0.01,
+     "q_bh": 0.005,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "early \u2212 never, Welch",
+     "source_macro": "\\TimingEarlyNeverMktWelchP",
+     "p_printed": 0.091,
+     "upper_bound_input": false,
+     "p_holm": 0.455,
+     "q_bh": 0.1517,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "early \u2212 late, MW",
+     "source_macro": "\\TimingEarlyLateP",
+     "p_printed": 0.143,
+     "upper_bound_input": false,
+     "p_holm": 0.572,
+     "q_bh": 0.2043,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "late \u2212 never, MW",
+     "source_macro": "\\TimingLateNeverP",
+     "p_printed": 0.26,
+     "upper_bound_input": false,
+     "p_holm": 0.78,
+     "q_bh": 0.3144,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "rank on block (H3c)",
+     "source_macro": "\\RankOnBlockP",
+     "p_printed": 0.062,
+     "upper_bound_input": false,
+     "p_holm": 0.372,
+     "q_bh": 0.124,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "low vs high block return distributions, MW (H3c)",
+     "source_macro": "\\LowHighMWP",
+     "p_printed": 0.001,
+     "upper_bound_input": true,
+     "p_holm": 0.01,
+     "q_bh": 0.005,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "S \u00d7 low block interaction",
+     "source_macro": "\\ScoreXLowP",
+     "p_printed": 0.517,
+     "upper_bound_input": false,
+     "p_holm": 0.78,
+     "q_bh": 0.517,
+     "survives_holm_5pct": false
+    }
+   ]
+  },
+  "H4_reform": {
+   "m": 10,
+   "tests": [
+    {
+     "test": "DiD captive \u00d7 post (reception)",
+     "source_macro": "\\DiDCxPP",
+     "p_printed": 0.003,
+     "upper_bound_input": false,
+     "p_holm": 0.027,
+     "q_bh": 0.015,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "mean S before vs after",
+     "source_macro": "\\ScorePrePostP",
+     "p_printed": 0.616,
+     "upper_bound_input": false,
+     "p_holm": 1.0,
+     "q_bh": 0.6844,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "early share before vs after",
+     "source_macro": "\\EarlyPrePostP",
+     "p_printed": 1.0,
+     "upper_bound_input": false,
+     "p_holm": 1.0,
+     "q_bh": 1.0,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "filing counts by type, Fisher",
+     "source_macro": "\\FilFisherP",
+     "p_printed": 0.001,
+     "upper_bound_input": true,
+     "p_holm": 0.01,
+     "q_bh": 0.01,
+     "survives_holm_5pct": true
+    },
+    {
+     "test": "put slope, 3-day, reversal controls",
+     "source_macro": "\\PutSlopeThreeCtrlP",
+     "p_printed": 0.141,
+     "upper_bound_input": false,
+     "p_holm": 0.705,
+     "q_bh": 0.235,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "put slope, 21-day, reversal controls",
+     "source_macro": "\\PutSlopeTwentyOneCtrlP",
+     "p_printed": 0.033,
+     "upper_bound_input": false,
+     "p_holm": 0.198,
+     "q_bh": 0.066,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "binding vs soft, MW",
+     "source_macro": "\\ProtBindSoftMWP",
+     "p_printed": 0.611,
+     "upper_bound_input": false,
+     "p_holm": 1.0,
+     "q_bh": 0.6844,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "binding vs soft, Fisher",
+     "source_macro": "\\ProtBindSoftFisherP",
+     "p_printed": 0.603,
+     "upper_bound_input": false,
+     "p_holm": 1.0,
+     "q_bh": 0.6844,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "soft vs none, MW",
+     "source_macro": "\\ProtSoftNoneMWP",
+     "p_printed": 0.02,
+     "upper_bound_input": false,
+     "p_holm": 0.14,
+     "q_bh": 0.05,
+     "survives_holm_5pct": false
+    },
+    {
+     "test": "soft vs none, Fisher",
+     "source_macro": "\\ProtSoftNoneFisherP",
+     "p_printed": 0.016,
+     "upper_bound_input": false,
+     "p_holm": 0.128,
+     "q_bh": 0.05,
+     "survives_holm_5pct": false
+    }
+   ]
+  },
+  "H1_legibility": {
+   "note": "graded by bootstrap confidence intervals (increment and horizon difference); no p-value adjustment"
+  }
+ },
+ "checks": [
+  {
+   "check": "Holm on a single p returns it",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "Holm on (0.01, 0.02, 0.03) = (0.03, 0.04, 0.04)",
+   "pass": true,
+   "detail": [
+    0.03,
+    0.04,
+    0.04
+   ]
+  },
+  {
+   "check": "BH on (0.01, 0.02, 0.03) = (0.03, 0.03, 0.03)",
+   "pass": true,
+   "detail": [
+    0.03,
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "check": "H3: rank slope, early\u2212never MW, low-vs-high medians survive Holm",
+   "pass": true,
+   "detail": {
+    "rank slope b_Y (spec 3, column 1, HC1)": 0.032,
+    "early \u2212 never, MW": 0.01,
+    "low vs high block return distributions, MW (H3c)": 0.01
+   }
+  },
+  {
+   "check": "H3: announcement slope b_A does not survive (adjusted p > 0.10)",
+   "pass": true,
+   "detail": {
+    "p_holm": 0.287
+   }
+  },
+  {
+   "check": "H2: signal on block survives Holm",
+   "pass": true,
+   "detail": {
+    "p_holm": 0.039
+   }
+  },
+  {
+   "check": "H4: filing counts and DiD survive Holm",
+   "pass": true,
+   "detail": {
+    "fisher": 0.01,
+    "did": 0.027
+   }
+  },
+  {
+   "check": "H4: soft vs none Fisher adjusted in [0.04, 0.10] (2026-11-24 expectation for the 2026-11-10 classification; after the 2026-11-28 correction of code/33 the printed Fisher p is 0.016 and the adjusted value 0.128 \u2014 kept as written, fails by construction)",
+   "pass": false,
+   "detail": {
+    "p_holm": 0.128
+   }
+  },
+  {
+   "check": "H4: soft vs none MW and 21-day put slope do not survive",
+   "pass": true,
+   "detail": {
+    "mw": 0.14,
+    "put21": 0.198
+   }
+  }
+ ],
+ "n_pass": 8,
+ "n_checks": 9
+}

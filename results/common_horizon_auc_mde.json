@@ -1,0 +1,77 @@
+{
+ "generated": "2026-11-27T15:00:54+09:00",
+ "expectations_preregistered": "(2026-11-27, written before the run; outside = bug first):\n  (1) identity: AUC of S for early events (T <= 1) against all censored divisions on sample A equals the value in\n      results/cox_time_to_disposal_20261110.json control_identity_early_auc (0.793) within 0.002;\n  (2) h = 1: AUC in [0.74, 0.84] (the published early-vs-late-or-never AUC on the return sample is 0.779);\n  (3) h = 2 and h = 3: AUC in [0.70, 0.84], each within 0.06 of the h = 1 value (adding the year-2 and year-3 disposals to the\n      positives and removing them from the negatives should move the AUC little);\n  (4) n falls with h (divisions censored before h are dropped) and the share disposed by h rises with h;\n  (5) every bootstrap interval has a lower bound above 0.60.",
+ "definition": "T = report years from the division fiscal year to the first report showing the subsidiary sold, listed or diluted (0 = the division year); positive at h: event with T <= h; negative at h: no event by h and observed through h (censored T >= h or event T > h); unknown at h dropped.",
+ "source": "sample A of code/28_cox_time_to_disposal.py (annual-report-labelled events); signal S as in code/15",
+ "sample_A": {
+  "n": 484,
+  "events": 324
+ },
+ "identity_control": {
+  "auc": 0.793,
+  "n_early": 241,
+  "n_never": 160,
+  "reference": {
+   "auc": 0.793,
+   "n_early": 241,
+   "n_never": 160,
+   "published_AUCEarlyPooled": 0.78
+  },
+  "within_0.002": true
+ },
+ "by_horizon": {
+  "1": {
+   "n": 470,
+   "n_disposed_by_h": 241,
+   "n_retained_through_h": 229,
+   "n_unknown_dropped": 14,
+   "share_disposed_by_h": 0.513,
+   "auc": 0.765,
+   "boot_ci95": [
+    0.721,
+    0.805
+   ],
+   "draws": 2000,
+   "seed": 20261127
+  },
+  "2": {
+   "n": 453,
+   "n_disposed_by_h": 273,
+   "n_retained_through_h": 180,
+   "n_unknown_dropped": 31,
+   "share_disposed_by_h": 0.603,
+   "auc": 0.793,
+   "boot_ci95": [
+    0.747,
+    0.832
+   ],
+   "draws": 2000,
+   "seed": 20261127
+  },
+  "3": {
+   "n": 442,
+   "n_disposed_by_h": 290,
+   "n_retained_through_h": 152,
+   "n_unknown_dropped": 42,
+   "share_disposed_by_h": 0.656,
+   "auc": 0.792,
+   "boot_ci95": [
+    0.747,
+    0.835
+   ],
+   "draws": 2000,
+   "seed": 20261127
+  }
+ },
+ "expectation_check": {
+  "identity_within_0.002": true,
+  "h1_in_0.74_0.84": true,
+  "h2_in_0.70_0.84_and_within_0.06_of_h1": true,
+  "h3_in_0.70_0.84_and_within_0.06_of_h1": true,
+  "n_falls_with_h": true,
+  "share_rises_with_h": true,
+  "all_ci_lower_above_0.60": true
+ },
+ "n_pass": 7,
+ "n_checks": 7
+}

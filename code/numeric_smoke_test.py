@@ -29,6 +29,9 @@ with tempfile.TemporaryDirectory() as td:
     (scratch / "data").symlink_to(P / "data")
     (scratch / "paper").mkdir(); (scratch / "paper/tables").mkdir()
     r = subprocess.run([sys.executable, str(scratch / ("code/" + GEN))], capture_output=True, text=True, cwd=scratch)
+    for g in [x for x in os.environ.get("EXTRA_GENERATORS", "").split(",") if x]:   # MDE (2026-11-25): make_numbers_model_mde.py, make_numbers_rigor_mde.py write numbers_*_mde.tex from results/*_mde.json
+        rg = subprocess.run([sys.executable, str(scratch / ("code/" + g))], capture_output=True, text=True, cwd=scratch)
+        if rg.returncode != 0: fails.append(f"A extra generator {g} failed in scratch run: " + rg.stderr.strip().splitlines()[-1][:200])
     if r.returncode != 0:
         fails.append("A generator failed in scratch run: " + r.stderr.strip().splitlines()[-1][:200])
     else:
@@ -42,6 +45,8 @@ with tempfile.TemporaryDirectory() as td:
 
 # ---- B: macro coverage
 nums = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", (TAB / "numbers.tex").read_text()))
+for extra in re.findall(r"\\input\{\.\./tables/(numbers_\w+)\}", (TEX / "main.tex").read_text()) if (TEX / "main.tex").exists() else []:   # MDE: numbers_model_mde, numbers_rigor_mde
+    nums.update(dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", (TAB / f"{extra}.tex").read_text())))
 archive_macros = dict(re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", (TEX / "archive_ids.tex").read_text())) if (TEX / "archive_ids.tex").exists() else {}
 tex_files = sorted(TEX.glob("sec*.tex")) + [TEX / "supplement.tex"]
 used = set()
@@ -61,6 +66,8 @@ if unused: warns.append(f"B macros defined but never used in prose: {unused}")
 # ---- C: rendered values in the PDF
 pdf = TEX / "main.pdf"
 txt = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True).stdout
+# 2026-11-27: macros used in supplement.tex render in supplement.pdf, so its text is part of the rendered package (the macro set `used` already includes supplement.tex)
+if (TEX / "supplement.pdf").exists(): txt += subprocess.run(["pdftotext", "-layout", str(TEX / "supplement.pdf"), "-"], capture_output=True, text=True).stdout
 txt_n = txt.replace("\u2212", "-").replace("\u2013", "-")
 HEAD = ["AUCPooledLLM", "AUCPooledFin", "SpearmanScoreBhar", "AnnCarSlope", "EarlyNeverDiff", "ScoreOnBlock", "ProtectPre", "ProtectPost", "CarPost", "NGateOne", "NScoreOneY", "LowBlockMedian", "HighBlockMedian", "AUCOldIdent", "AUCOldAnon", "RankSpecThreeCoef"]
 for k in HEAD:
@@ -71,10 +78,13 @@ for k in HEAD:
 # ---- D: typed statistics in prose
 WHITELIST_PATTERNS = [   # applied in order: multi-character constants first, single digits last
     # JIFMA version (2026-11-11): JEL codes, statute article, period-strata labels, column widths in text tables, column numbers in table notes, the 21-day window
-    r"\b[A-Z]\d{2}\b", r"Article 165-5\(3\)", r"Article 176-7\(3\)", r"\b(19|20)\d{2}--\d{2}\b", r"\b\d+(\.\d+)?cm\b", r"\b\d+pt\b", r"\(\d{1,2}\)", r"\b21-day\b",
+    r"\b[A-Z]\d{2}\b", r"Article 165-5\(3\)", r"Article 176-7\(3\)", r"\b(19|20)\d{2}--\d{2}\b", r"\b\d+(\.\d+)?cm\b", r"\b\d+(\.\d+)?pt\b", r"\(\d{1,2}\)", r"\b21-day\b",
+    r"\b80 percent power\b", r"\bat 21 days\b", r"\b2\.8\b", r"\b16,000-token\b",   # judge max output tokens (code/04_llm_judge.py call(..., max_tokens=16000))   # MDE (2026-11-25): MDE convention (power 0.80 -> 2.8 x s.e.) and the 21-day window stated as a method constant
+    r"For example, an owner with a cash-flow stake of 30 percent who captures half of a loss of 100 to the parent's shareholders gains 50 outside the parent and bears 30 inside it, so the disposal is worth 20 to the owner; the same owner with a stake of 60 percent loses 10 and keeps the subsidiary\.",   # Section 3.1 worked illustration of eq. (1): arithmetic on hypothetical values, not a statistic (cross-review round 1, 2026-11-25)
     # 2026-11-13: pre-registered bands quoted in Section 3.5 (expectations_preregistered of validity_bias_audit_20261111.json and protection_block_20261110.json)
     r"than the 0\.15 we had allowed", r"the value below 0\.40 we expected",
     r"between 15 and 25 October 2026",   # model run dates (judgment files written 2026-10-15 .. 10-25; WINNING_MEMO entries of those dates)
+    r"Supporting Information, Section \d{1,2}",   # 2026-11-28: cross-references to the SI sections that hold relocated derivation details (structural numbers, not statistics)
     r"\b(columns?|rows?|col\.~?) ?\d{1,2}\b",   # column and row references ("column 7", "col.~7", "rows 10--12") to the table of the same section ("column 7", "columns 2 and 3"); the numbers are column labels, not statistics
     r"\b(19|20)\d{2}--(19|20)\d{2}\b", r"\b(19|20)\d{2}\b",            # year ranges and years
     r"\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b",   # dates

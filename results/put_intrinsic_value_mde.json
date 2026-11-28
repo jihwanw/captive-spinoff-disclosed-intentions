@@ -1,0 +1,79 @@
+{
+ "generated": "2026-11-27T16:17:08+09:00",
+ "expectations_preregistered": "(2026-11-27, written before the run; outside = bug first):\n  (1) identity: the linear three-day slope with controls on the reconstructed sample equals the JSON value (0.5895, n 33) within 1e-3, and\n      the 21-day one equals 0.4472 (n 25) within 1e-3;\n  (2) the three-day slope on max(m, 0) is positive and lies in [0, 2.5] (CAR and m both in decimals; the linear slope is 0.59);\n  (3) in the piecewise fit the in-the-money slope is positive; the out-of-the-money slope is of undetermined sign with |slope| < 3;\n  (4) the in-the-money cell has between 15 and 25 filings of the 33 (the moneyness summary gives 60 percent in the money on 40 filings).",
+ "source": "data/processed/division_announcement_cars_20261114b.csv (code/32); sample and controls as appraisal.*_ctrl_prereturns",
+ "windows": {
+  "3day": {
+   "n": 33,
+   "n_in_the_money": 19,
+   "n_out_of_the_money": 14,
+   "linear_slope_on_m": {
+    "coef": 0.5928,
+    "se": 0.4029,
+    "p": 0.141
+   },
+   "reference_linear_slope_json": {
+    "slope": 0.5928,
+    "n": 33
+   },
+   "slope_on_intrinsic_value_max_m_0": {
+    "coef": 0.8298,
+    "se": 0.4726,
+    "p": 0.079
+   },
+   "piecewise": {
+    "out_of_the_money_slope": {
+     "coef": -0.266,
+     "se": 0.6102,
+     "p": 0.663
+    },
+    "in_the_money_slope": {
+     "coef": 0.8598,
+     "se": 0.4857,
+     "p": 0.077
+    }
+   }
+  },
+  "21day": {
+   "n": 25,
+   "n_in_the_money": 14,
+   "n_out_of_the_money": 11,
+   "linear_slope_on_m": {
+    "coef": 0.4472,
+    "se": 0.2096,
+    "p": 0.033
+   },
+   "reference_linear_slope_json": {
+    "slope": 0.4472,
+    "n": 25
+   },
+   "slope_on_intrinsic_value_max_m_0": {
+    "coef": 0.7276,
+    "se": 0.4308,
+    "p": 0.091
+   },
+   "piecewise": {
+    "out_of_the_money_slope": {
+     "coef": 0.3511,
+     "se": 0.3822,
+     "p": 0.358
+    },
+    "in_the_money_slope": {
+     "coef": 0.5517,
+     "se": 0.495,
+     "p": 0.265
+    }
+   }
+  }
+ },
+ "expectation_check": {
+  "identity_3day_within_1e-3_same_n": true,
+  "identity_21day_within_1e-3_same_n": true,
+  "intrinsic_3day_in_0_2.5": true,
+  "piecewise_3day_itm_positive": true,
+  "piecewise_3day_otm_abs_below_3": true,
+  "n_itm_3day_in_15_25": true
+ },
+ "n_pass": 6,
+ "n_checks": 6
+}

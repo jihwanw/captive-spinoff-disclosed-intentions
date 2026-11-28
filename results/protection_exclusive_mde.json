@@ -1,0 +1,213 @@
+{
+ "generated": "2026-11-28T12:17:19+09:00",
+ "expectations_preregistered": "(written 2026-11-27 before the first run; outside = check for a bug first):\n  soft_vs_none    coefficient in [-0.30, -0.15]; wild p in [0.005, 0.10] (strength-index version gave -0.221, p .019)\n  binding_vs_soft coefficient in [-0.10, +0.15] (point estimates were reversed: 0.48 vs 0.43); wild p > 0.20\n  binding_vs_none coefficient in [-0.30, -0.05]; wild p in [0.02, 0.40]\n  MDE (2.8 x s.e.) for binding_vs_soft in [0.20, 0.40] in units of S\nAdded 2026-11-28 12:08 KST (focused review r10 set-up; written before the run): the 'none' group is every post-reform filing with no\nownership undertaking and no payout policy — recitals of the form, disclosed sale plans, disclosure/consultation commitments, the appraisal\nright alone, and filings without a block. One scored filing in it (20250318001189, S 0.97) announces a sale in the block; the 2026-11-10\nsale_plan pattern had missed it (\"매각 할 예정\" with a space; code/33 corrected the same day as this note). Sensitivity contrast:\n  soft_vs_none_excl_sale_plan   S(soft only) - S(none without the sale-plan filings)   expected coefficient in [-0.25, -0.12]\n  (removing one 0.97 from a group of 13 lowers its mean by about 0.03, so the gap should move from -0.221 toward about -0.19); wild p in [0.005, 0.15].",
+ "B": 9999,
+ "groups": {
+  "binding": {
+   "n": 10,
+   "n_S": 8,
+   "mean_S": 0.48,
+   "n_labelled": 7,
+   "disposed_share": 0.2857
+  },
+  "soft_only": {
+   "n": 27,
+   "n_S": 23,
+   "mean_S": 0.4452,
+   "n_labelled": 23,
+   "disposed_share": 0.1739
+  },
+  "payout_only": {
+   "n": 2,
+   "n_S": 2,
+   "mean_S": 0.545,
+   "n_labelled": 2,
+   "disposed_share": 0.5
+  },
+  "none": {
+   "n": 27,
+   "n_S": 11,
+   "mean_S": 0.662,
+   "n_labelled": 11,
+   "disposed_share": 0.6364
+  }
+ },
+ "contrasts": {
+  "soft_vs_none": {
+   "n": 34,
+   "n_a": 23,
+   "n_b": 11,
+   "gap_mean_S": -0.2168,
+   "coef": -0.21682806324110676,
+   "se_analytic": 0.08624123663680536,
+   "t": -2.514204013032097,
+   "p_wild": 0.027702770277027704,
+   "G": 34,
+   "weights": "Rademacher (by observation)",
+   "B": 9999,
+   "p_analytic_normal": 0.01193013982333202,
+   "mde_2p8_se": 0.2415,
+   "mannwhitney_p": 0.020384574380870678,
+   "disposed_a": 0.1739,
+   "disposed_b": 0.6364,
+   "n_lab_a": 23,
+   "n_lab_b": 11,
+   "fisher_p": 0.01601065314177923
+  },
+  "binding_vs_soft": {
+   "n": 31,
+   "n_a": 8,
+   "n_b": 23,
+   "gap_mean_S": 0.0348,
+   "coef": 0.034782608695652,
+   "se_analytic": 0.07764555245188123,
+   "t": 0.447966529920791,
+   "p_wild": 0.6616661666166617,
+   "G": 31,
+   "weights": "Rademacher (by observation)",
+   "B": 9999,
+   "p_analytic_normal": 0.6541773522017964,
+   "mde_2p8_se": 0.2174,
+   "mannwhitney_p": 0.6105346554734763,
+   "disposed_a": 0.2857,
+   "disposed_b": 0.1739,
+   "n_lab_a": 7,
+   "n_lab_b": 23,
+   "fisher_p": 0.6033127026230474
+  },
+  "binding_vs_none": {
+   "n": 19,
+   "n_a": 8,
+   "n_b": 11,
+   "gap_mean_S": -0.182,
+   "coef": -0.18204545454545495,
+   "se_analytic": 0.10324523001127514,
+   "t": -1.763233560771517,
+   "p_wild": 0.09380938093809381,
+   "G": 19,
+   "weights": "Rademacher (by observation)",
+   "B": 9999,
+   "p_analytic_normal": 0.07786110562787862,
+   "mde_2p8_se": 0.2891,
+   "mannwhitney_p": 0.09084173480458312,
+   "disposed_a": 0.2857,
+   "disposed_b": 0.6364,
+   "n_lab_a": 7,
+   "n_lab_b": 11,
+   "fisher_p": 0.33484162895927605
+  },
+  "soft_vs_none_excl_sale_plan": {
+   "n": 32,
+   "n_a": 23,
+   "n_b": 9,
+   "gap_mean_S": -0.1467,
+   "coef": -0.1467270531400964,
+   "se_analytic": 0.0844518257366578,
+   "t": -1.7374053415686779,
+   "p_wild": 0.1188118811881188,
+   "G": 32,
+   "weights": "Rademacher (by observation)",
+   "B": 9999,
+   "p_analytic_normal": 0.0823156490774728,
+   "mde_2p8_se": 0.2365,
+   "mannwhitney_p": 0.0936365837916801,
+   "disposed_a": 0.1739,
+   "disposed_b": 0.5556,
+   "n_lab_a": 23,
+   "n_lab_b": 9,
+   "fisher_p": 0.0745486437922478,
+   "n_sale_plan_removed": 5,
+   "n_sale_plan_removed_scored": 2
+  }
+ },
+ "checks": [
+  {
+   "check": "identity: group means and counts match make_tables_jifma macros (ProtSoftOnlyMeanS/NS, ProtNoneXMeanS/NS, ProtBindMeanS/NS read from numbers.tex)",
+   "pass": true,
+   "detail": {
+    "soft_only": [
+     0.4452,
+     23
+    ],
+    "none": [
+     0.662,
+     11
+    ],
+    "binding": [
+     0.48,
+     8
+    ]
+   }
+  },
+  {
+   "check": "identity: Mann-Whitney p reproduces the ProtSoftNoneMWP and ProtBindSoftMWP macros",
+   "pass": true,
+   "detail": [
+    0.020384574380870678,
+    0.6105346554734763
+   ]
+  },
+  {
+   "check": "identity: coefficient equals the mean gap",
+   "pass": true,
+   "detail": {
+    "soft_vs_none": [
+     -0.21682806324110676,
+     -0.2168
+    ],
+    "binding_vs_soft": [
+     0.034782608695652,
+     0.0348
+    ],
+    "binding_vs_none": [
+     -0.18204545454545495,
+     -0.182
+    ],
+    "soft_vs_none_excl_sale_plan": [
+     -0.1467270531400964,
+     -0.1467
+    ]
+   }
+  },
+  {
+   "check": "soft_vs_none coef in [-0.30, -0.15], wild p in [0.005, 0.10]",
+   "pass": true,
+   "detail": [
+    -0.21682806324110676,
+    0.027702770277027704
+   ]
+  },
+  {
+   "check": "binding_vs_soft coef in [-0.10, 0.15], wild p > 0.20",
+   "pass": true,
+   "detail": [
+    0.034782608695652,
+    0.6616661666166617
+   ]
+  },
+  {
+   "check": "binding_vs_none coef in [-0.30, -0.05], wild p in [0.02, 0.40]",
+   "pass": true,
+   "detail": [
+    -0.18204545454545495,
+    0.09380938093809381
+   ]
+  },
+  {
+   "check": "MDE binding_vs_soft in [0.20, 0.40]",
+   "pass": true,
+   "detail": 0.2174
+  },
+  {
+   "check": "sensitivity (2026-11-28): soft_vs_none without sale-plan filings, coef in [-0.25, -0.12], wild p in [0.005, 0.15]",
+   "pass": true,
+   "detail": [
+    -0.1467270531400964,
+    0.1188118811881188,
+    2
+   ]
+  }
+ ],
+ "n_pass": 8,
+ "n_checks": 8
+}

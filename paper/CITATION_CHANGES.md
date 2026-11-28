@@ -110,3 +110,28 @@ Added keys (all read back from api.crossref.org/works/<doi> on 2026-11-11; pages
 - added jiang2016: verified https://doi.org/10.1086/689578 2026-11-11 (JLE 59(3) 697–729)
 - chen2024a (Chen, Li, Kang & Yang 2024, JIFMA 35(2) 584–609, verified https://doi.org/10.1111/jifm.12205 2026-11-11) is in the bib but not cited in this version.
 - benshahar2014, fsc2022a, fsc2022b, park2022 are in paper/tex/refs_manual.bib (hand-written entries with sources), not in refs.bib; the gate reads one bib file.
+
+
+## JIFMA → MDE (paper/tex_jifma → paper/tex_mde), 2026-11-25
+
+Context: the theory section was rewritten as a decision model (docs/MDE_REALIGNMENT_PLAN_20261124.md, step 1); the literature it cites is the same strands, attached to the model's terms rather than surveyed. The gate is run with both bib files concatenated (refs.bib + refs_manual.bib; the hand-written entries benshahar2014, fsc2022a, fsc2022b, park2022 live in refs_manual.bib).
+
+Dropped keys:
+- dropped liu2026: JIFMA paper on Chinese regulatory policy and analysts' forecasts, cited in the JIFMA introduction as part of "the question … in this journal and elsewhere"; the phrase does not apply to MDE and the paper is not part of the model's literature
+- dropped shim2024: JIFMA paper on Korean financial affiliates and tax avoidance, cited in the same JIFMA-conversation clause; same reason
+- bae2008, joh2003, mitchell2000 were dropped by the rewrite and are restored on 2026-11-25 (bae2008 and joh2003 to the stake paragraph of Section 3.1 as Korean evidence on intragroup transfers and the ownership–control disparity; mitchell2000 to the skewness sentence of Section 4.3), so they are no longer dropped.
+
+Added keys (read back from api.crossref.org/works/<doi> on 2026-11-25):
+- added he2025: verified https://doi.org/10.1111/corg.12589 2026-11-25 (CGIR 33(1) 103–124, 2025); cited in the introduction with benshahar2014 and huang2024 for disclosure as a governance instrument (was in the bib, uncited in the JIFMA version)
+- added klein1991: verified https://doi.org/10.1002/mde.4090120606 2026-11-25 (Managerial and Decision Economics 12(6) 449–460, 1991); cited in Section 3.2 among the divestiture-efficiency papers whose motives are unrelated to the block (was in the bib, uncited in the JIFMA version)
+
+## MDE focused review round 4 (2026-11-27): method references
+
+- added oster2019: verified https://doi.org/10.1080/07350015.2016.1227711 2026-11-27 (Journal of Business & Economic Statistics 37(2) 187–204, 2019); cited in Section 5 where Oster's bias-adjusted coefficient is defined (the method was named without a reference; round-4 item D6)
+- added cinelli2020: verified https://doi.org/10.1111/rssb.12348 2026-11-27 (Journal of the Royal Statistical Society Series B 82(1) 39–67, 2020); cited in Section 5 where the robustness values are defined (same item)
+
+## MDE focused review round 9 (2026-11-28): wild-cluster-bootstrap references (item D7)
+
+- added cameron2008: verified https://doi.org/10.1162/rest.90.3.414 2026-11-28 (Review of Economics and Statistics 90(3) 414–427, 2008); cited in Section 5 where the wild cluster bootstrap-t with the null imposed is introduced (the method was named without a reference)
+- added mackinnon2018: verified https://doi.org/10.1111/ectj.12107 2026-11-28 (The Econometrics Journal 21(2) 114–135, 2018); cited in Section 5 beside cameron2008 for the few-clusters case the design is in
+- added webb2023: verified https://doi.org/10.1111/caje.12661 2026-11-28 (Canadian Journal of Economics 56(3) 839–858, 2023; the published version of the 2014 Queen's working paper that introduced the six-point weights); cited in Section 5 where the six-point weights are named. The reviewer suggested "Webb (2014)"; the published record is cited instead so that the entry has a volume, pages and a DOI

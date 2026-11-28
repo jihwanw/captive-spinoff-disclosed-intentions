@@ -3,7 +3,7 @@
 Replication archive for the manuscript of that title by Nari Kim (Korea Institute of Procurement) and Jihwan Woo (Amazon Web Services; corresponding author). Releases up to `v2.1-jifma` list the corresponding author alone; the second author was added to the archive metadata with `v2.2-jifma`. The manuscript was submitted to *Corporate Governance: An International Review* on 31 October 2026 (desk decision 10 November 2026, no external review) and is being prepared, in a substantially extended form, for submission to the *Journal of International Financial Management & Accounting* (`paper/tex_jifma/`; see "Version 2" below).
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24220450.svg)](https://doi.org/10.5281/zenodo.24220450)
 
-Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/10.5281/zenodo.24220450. Previous JIFMA state: `v2.0-jifma`, https://doi.org/10.5281/zenodo.24136702. CGIR submission state: `v1.2-submission`, https://doi.org/10.5281/zenodo.23890412. Previous version: `v1.1-submission`, https://doi.org/10.5281/zenodo.23721406. Concept DOI (resolves to the latest version): https://doi.org/10.5281/zenodo.23660635.
+Current state: release `v3.0-mde` (the MDE manuscript; version DOI assigned by Zenodo on release and recorded in `paper/tex_mde/archive_ids.tex`). Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/10.5281/zenodo.24220450. Previous JIFMA state: `v2.0-jifma`, https://doi.org/10.5281/zenodo.24136702. CGIR submission state: `v1.2-submission`, https://doi.org/10.5281/zenodo.23890412. Previous version: `v1.1-submission`, https://doi.org/10.5281/zenodo.23721406. Concept DOI (resolves to the latest version): https://doi.org/10.5281/zenodo.23660635.
 
 ## What is here
 
@@ -38,6 +38,28 @@ The JIFMA version keeps every result of the CGIR submission and adds the design 
 
 Reproduce the JIFMA tables: `python code/make_tables_jifma.py` (runs `make_tables_cgir.py` first), then `TEXDIR=paper/tex_jifma TABLEGEN=make_tables_jifma.py python code/numeric_smoke_test.py`, then compile `paper/tex_jifma/main.tex` and `supplement.tex`. The Compustat Global universe files (`data/processed/universe_*.parquet`, `benchmark_portfolios_*.parquet`) are not redistributed; `30_universe_panel.py` rebuilds them from `data/raw/compustat_global_kr/`, which `25_pull_compustat_global_universe.py` pulls from WRDS under the user's subscription.
 
+## Version 3 (Managerial and Decision Economics manuscript, November 2026)
+
+The MDE version re-frames the paper around a controlling owner's decision model (division, filing, undertaking; `paper/tex_mde/`), derives H1–H4 from it with a rival account for each, and adds the following to the JIFMA pipeline (every number in the manuscript is a macro generated from `results/*.json` by `make_tables_mde.py`, `make_numbers_model_mde.py` and `make_numbers_rigor_mde.py`):
+
+| Script | Adds | Results file |
+|---|---|---|
+| `40_wild_cluster_bootstrap.py` | wild cluster bootstrap-t (B = 9,999; Webb weights for few clusters) for the headline coefficients; size check | `wild_bootstrap_mde.json` |
+| `41_oster_sensemakr_bounds.py` | Oster bias-adjusted coefficient and Cinelli–Hazlett robustness values for the rank slope | `oster_sensemakr_mde.json` |
+| `42_permutation_falsification.py` | within-year permutation of the signal for the AUC increment and the return slopes | `permutation_mde.json` |
+| `43_multiple_testing.py` | Holm and Benjamini–Hochberg adjustment within hypothesis families (SI Table S14) | `multiple_testing_mde.json` |
+| `44_model_check_mde.py` | numerical check of the decision model: 19 pre-registered sign predictions and diagnostics, four runs, the harmful-share and attention scans and the dominance diagnostic (SI Tables S11–S13) | `model_check_mde.json`, `model_check_history_mde.json` |
+| `45_nested_single_source_flags.py` | the nested models with one model's purpose categories and mention flags at a time | `nested_single_source_flags_mde.json` |
+| `46_protection_exclusive_groups_bootstrap.py` | H4c contrasts on the exclusive message groups with the wild bootstrap, minimum detectable effects and a sale-plan sensitivity | `protection_exclusive_mde.json` |
+| `47_common_horizon_auc.py` | discrimination at common horizons of one, two and three report years | `common_horizon_auc_mde.json` |
+| `48_put_intrinsic_value_slope.py` | announcement return on the appraisal put's intrinsic value and piecewise in and out of the money | `put_intrinsic_value_mde.json` |
+| `49_score_availability.py` | why filings lack a two-model signal, by period and message group | `score_availability_mde.json` |
+| `50_followup_horizon.py` | the follow-up actually behind the disposal labels (first change 0–13 fiscal years after the division; latest report read 0–10) | `followup_horizon_mde.json` |
+| `51_block_redacted_rereading.py` | both models re-read the 44 scored post-reform filings with the mandated protection block removed (SI Table S15) | `block_redacted_mde.json`, `block_redacted_llm_judge/` |
+| `33_protection_block_covenants.py` (corrected 2026-11-28) | the block is taken from the longest match, the form-change prefix stripped, the sale-plan pattern widened; three filings reclassified | `protection_block_20261128.json`, `data/processed/protection_block_20261128.csv` |
+
+Reproduce the MDE tables and macros: `python code/make_tables_mde.py` (runs `make_tables_jifma.py` → `make_tables_cgir.py` first), `python code/make_numbers_model_mde.py`, `python code/make_numbers_rigor_mde.py`, then `TEXDIR=paper/tex_mde TABLEGEN=make_tables_mde.py EXTRA_GENERATORS=make_numbers_model_mde.py,make_numbers_rigor_mde.py python code/numeric_smoke_test.py`, then compile `paper/tex_mde/main.tex` and `supplement.tex` (`pdflatex main; bibtex main; pdflatex main; pdflatex main`; the supplement resolves cross-references against `main.aux`).
+
 ## What is not here, and how to obtain it
 
 * **Daily prices.** Korea Exchange adjusted prices (2017–2026) are downloaded by `13_event_study_car.py` through `pykrx`; Compustat Global daily security data (2001–2016) and the month-end market-value/book-value extract used for the controls are licensed through WRDS and are not redistributed. `17_price_panel_compustat.py` rebuilds the panel from a WRDS account (table names and filters are in the script).
@@ -62,6 +84,8 @@ cd paper/tex && pdflatex main && bibtex main && pdflatex main && pdflatex main
 * `v2.0-jifma` — the JIFMA manuscript state, 11 November 2026 (DOI 10.5281/zenodo.24136702): design battery (code 25–34), validity and bias audit (36), `paper/tex_jifma/` sources and package builder.
 * `v2.2-jifma` — after the ten-round focused review (14–16 November 2026): `32` re-run with pre-announcement return controls for the appraisal-price slopes and placebo (`results/equity_did_appraisal_put_20261114b.json`); new `37` filing counts by type before and after the reform, `38` AUC by disposal horizon with a paired bootstrap (early vs retained, late vs retained), `39` parent-grouped, fold-contained nested cross-validation with a parent-cluster bootstrap; `21` re-run with the pooled disposal model conditional on the signal; generators add the protection-block regrouping (binding / soft-only / payout-only / none), the timing contrasts with Welch and Mann–Whitney tests, the 615→559 return-sample funnel and the form-period adoption count; `check_build_cgir.py` fails on floats taller than the page. DOI: see CITATION.cff after the release.
 * `v2.1-jifma` — after cross-review round 1–2 (13–14 November 2026): `31` early-vs-never comparator corrected to retained-only, `32` DiD with the post main effect plus winsorised/median variants, two-model reading count 718 (parsed probabilities from both models), reform table Panel B with multi-label categories and the strength index, short-form definitions table in the main text, manuscript revisions. DOI 10.5281/zenodo.24220450.
+
+* `v3.0-mde` — the Managerial and Decision Economics manuscript state, 28 November 2026: decision model and hypotheses (`paper/tex_mde/`), rigor battery (code 40–43), model check (44), focused-review additions (45–51), protection-block classification corrected (33), SI Tables S11–S15; the Zenodo version DOI is recorded in `paper/tex_mde/archive_ids.tex` and on the title page after the release.
 
 ## Licence and citation
 

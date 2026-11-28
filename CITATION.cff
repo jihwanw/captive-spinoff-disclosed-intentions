@@ -1,4 +1,4 @@
-cff-version: 1.2.0
+cff-version: 3.0-mde
 message: "If you use this code or these results, please cite the manuscript and this archive."
 title: "Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs — replication archive"
 authors:
@@ -10,8 +10,8 @@ authors:
     given-names: Jihwan
     orcid: https://orcid.org/0000-0002-0424-0242
     affiliation: Amazon Web Services, Seoul, Republic of Korea
-version: 2.2-jifma
-doi: 10.5281/zenodo.24220450
-date-released: 2026-11-16
+version: 3.0-mde
+doi: 10.5281/zenodo.23660635
+date-released: 2026-11-28
 license: MIT
 repository-code: https://github.com/jihwanw/captive-spinoff-disclosed-intentions

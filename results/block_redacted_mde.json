@@ -1,0 +1,839 @@
+{
+ "generated": "2026-11-28T12:47:52+09:00",
+ "expectations_preregistered": "(2026-11-28 12:14 KST, written before any model call; outside = check the code first, then report as found):\n  (1) 44 filings (= the ScorePostN macro); the block is located in 42 and absent in 2 (has_block of the protection-block file); each\n      redacted text is shorter than the original by at least the block's length; both models return a parsed p_disposal in [0, 100]\n      for all 44 (a second launch fills gaps; if a filing still lacks a value after two launches it is reported and dropped from pairs).\n  (2) The block-blind two-model mean correlates with the first-run two-model mean at Pearson r >= 0.6 across the 44 (the block is a\n      small part of a long filing).\n  (3) Paired mean difference (block-blind minus first-run) in [-0.05, +0.10] overall; by exclusive group, the soft-only and binding\n      filings' mean difference is > 0 (the undertaking that lowered S is gone), and the one scored sale-plan filing's difference is < 0\n      (the sale announced in its block is gone).\n  (4) Mandate-alone comparison for the block-blind reader: block-blind post-reform mean minus the pre-reform first-run mean lies within\n      +/- 0.10 (the minimum detectable effect of the published comparison); its percentile-bootstrap 95 percent interval (2,000 resamples\n      over filings) is reported whatever it is.\n  (5) H4c under the block-blind score: the soft-only minus none gap lies in [-0.15, +0.05] (attenuated from -0.231), the binding minus\n      soft gap within +/- 0.15; Mann-Whitney p and bootstrap intervals reported.\n  (6) Every parsed p_disposal is an integer or float in [0, 100].\nRESULT OF THE RUN (2026-11-28 12:22-12:45 KST; both passes 44 of 44 parsed at effort max; recorded after the analysis, expectations above\nleft as written): (1) met. (2) met: r = 0.978 (the redaction verified: every record's text length equals the original minus the removed\nblock, and no blind-run evidence quote contains a block phrase, against 54 of the 88 original responses that quoted the block).\n(3) the paired mean difference is +0.016 and the soft-only (+0.032) and binding (+0.013) groups rise as expected; the check FAILS on its\ncount condition only — it was written for one scored sale-plan filing, and after the classifier correction of code/33 (same day) the\nnone group holds two; both of their differences are negative (0.97 -> 0.965, 0.985 -> 0.98), i.e. in the expected direction but\nnegligible, because the sale is also stated outside the block. A post-hoc check (3b), labelled as such, records this. (4) met: the\nblock-blind post-reform mean (0.527) minus the pre-reform first-run mean (0.529) is -0.002, 95 percent interval [-0.069, 0.067].\n(5) FAILS, and the failure is the finding: the soft-only minus none gap attenuates only from -0.220 (first run) to -0.182 under the\nblock-blind score (interval [-0.336, -0.027]; Mann-Whitney p .083), so the ordering by message content is carried mostly by the rest\nof the filing, not by the models reading the block; the expectation of strong attenuation was wrong. (6) met.",
+ "models": {
+  "A": "us.anthropic.claude-fable-5-1",
+  "B": "us.openai.gpt-6.1-sol"
+ },
+ "condition": "identified text, protection-block item removed, one run per model",
+ "n_sample": 44,
+ "n_paired": 44,
+ "missing": [],
+ "n_block_removed": 42,
+ "blind_mean": 0.5265,
+ "blind_sd": 0.2146,
+ "first_run_mean": 0.5103,
+ "paper_S_mean": 0.5103,
+ "blind_A_mean": 0.5675,
+ "blind_B_mean": 0.4855,
+ "corr_blind_vs_A_B": 0.8386,
+ "paired_diff_mean": 0.0161,
+ "paired_diff_ci95": [
+  0.003,
+  0.0303
+ ],
+ "paired_diff_sd": 0.0467,
+ "corr_blind_first_run": 0.9778,
+ "corr_blind_paper_S": 0.9844,
+ "spearman_blind_first_run": 0.9578,
+ "pre_reform": {
+  "n_first_run": 208,
+  "mean_first_run": 0.5286,
+  "n_paper": 208,
+  "mean_paper_S": 0.5291
+ },
+ "mandate_alone_blind_minus_pre_first_run": {
+  "diff": -0.0021,
+  "ci95": [
+   -0.0692,
+   0.0672
+  ],
+  "mannwhitney_p": 0.9700305360665388
+ },
+ "mandate_alone_blind_minus_pre_paper_S": {
+  "diff": -0.0027,
+  "ci95": [
+   -0.0713,
+   0.0688
+  ]
+ },
+ "published_post_minus_pre_paper_S": -0.0189,
+ "by_group": {
+  "binding": {
+   "n": 8,
+   "mean_blind": 0.4938,
+   "mean_first_run": 0.4806,
+   "mean_paper_S": 0.48,
+   "mean_diff": 0.0131
+  },
+  "soft_only": {
+   "n": 23,
+   "mean_blind": 0.4754,
+   "mean_first_run": 0.4439,
+   "mean_paper_S": 0.4452,
+   "mean_diff": 0.0315
+  },
+  "payout_only": {
+   "n": 2,
+   "mean_blind": 0.5225,
+   "mean_first_run": 0.5475,
+   "mean_paper_S": 0.545,
+   "mean_diff": -0.025
+  },
+  "none": {
+   "n": 11,
+   "mean_blind": 0.6577,
+   "mean_first_run": 0.6641,
+   "mean_paper_S": 0.662,
+   "mean_diff": -0.0064
+  }
+ },
+ "sale_plan_filing": {
+  "n": 2,
+  "first_run": [
+   0.97,
+   0.985
+  ],
+  "blind": [
+   0.965,
+   0.98
+  ],
+  "paper_S": [
+   0.97,
+   0.985
+  ]
+ },
+ "h4c_blind": {
+  "soft_vs_none": {
+   "n_a": 23,
+   "n_b": 11,
+   "gap": -0.1823,
+   "ci95": [
+    -0.336,
+    -0.0271
+   ],
+   "mannwhitney_p": 0.0832891507000566,
+   "gap_first_run": -0.2202,
+   "gap_paper_S": -0.2168
+  },
+  "binding_vs_soft": {
+   "n_a": 8,
+   "n_b": 23,
+   "gap": 0.0183,
+   "ci95": [
+    -0.1258,
+    0.1719
+   ],
+   "mannwhitney_p": 0.856598082743074,
+   "gap_first_run": 0.0367,
+   "gap_paper_S": 0.0348
+  },
+  "binding_vs_none": {
+   "n_a": 8,
+   "n_b": 11,
+   "gap": -0.164,
+   "ci95": [
+    -0.3686,
+    0.0315
+   ],
+   "mannwhitney_p": 0.19999782998809534,
+   "gap_first_run": -0.1835,
+   "gap_paper_S": -0.182
+  }
+ },
+ "per_filing": [
+  {
+   "rcept_no": "20250318001189",
+   "missing": false,
+   "S_paper": 0.97,
+   "first_run": 0.97,
+   "blind": 0.965,
+   "blind_A": 0.96,
+   "blind_B": 0.97,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 1,
+   "strength": 0,
+   "diff": -0.005
+  },
+  {
+   "rcept_no": "20231106000063",
+   "missing": false,
+   "S_paper": 0.4325,
+   "first_run": 0.44,
+   "blind": 0.44,
+   "blind_A": 0.58,
+   "blind_B": 0.3,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20241126000540",
+   "missing": false,
+   "S_paper": 0.525,
+   "first_run": 0.5,
+   "blind": 0.565,
+   "blind_A": 0.68,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.065
+  },
+  {
+   "rcept_no": "20221202000607",
+   "missing": false,
+   "S_paper": 0.975,
+   "first_run": 0.975,
+   "blind": 0.98,
+   "blind_A": 0.97,
+   "blind_B": 0.99,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.005
+  },
+  {
+   "rcept_no": "20231211000368",
+   "missing": false,
+   "S_paper": 0.5725,
+   "first_run": 0.56,
+   "blind": 0.6,
+   "blind_A": 0.55,
+   "blind_B": 0.65,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.04
+  },
+  {
+   "rcept_no": "20231026000467",
+   "missing": false,
+   "S_paper": 0.495,
+   "first_run": 0.505,
+   "blind": 0.535,
+   "blind_A": 0.62,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.03
+  },
+  {
+   "rcept_no": "20230419000212",
+   "missing": false,
+   "S_paper": 0.3875,
+   "first_run": 0.36,
+   "blind": 0.525,
+   "blind_A": 0.6,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.165
+  },
+  {
+   "rcept_no": "20240618000210",
+   "missing": false,
+   "S_paper": 0.33,
+   "first_run": 0.31,
+   "blind": 0.4,
+   "blind_A": 0.55,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.09
+  },
+  {
+   "rcept_no": "20230502000307",
+   "missing": false,
+   "S_paper": 0.2425,
+   "first_run": 0.275,
+   "blind": 0.275,
+   "blind_A": 0.3,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20230227006118",
+   "missing": false,
+   "S_paper": 0.9675,
+   "first_run": 0.965,
+   "blind": 0.97,
+   "blind_A": 0.96,
+   "blind_B": 0.98,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.005
+  },
+  {
+   "rcept_no": "20250428000126",
+   "missing": false,
+   "S_paper": 0.4,
+   "first_run": 0.4,
+   "blind": 0.405,
+   "blind_A": 0.56,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.005
+  },
+  {
+   "rcept_no": "20240426000765",
+   "missing": false,
+   "S_paper": 0.3425,
+   "first_run": 0.325,
+   "blind": 0.31,
+   "blind_A": 0.32,
+   "blind_B": 0.3,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 2,
+   "diff": -0.015
+  },
+  {
+   "rcept_no": "20250430000288",
+   "missing": false,
+   "S_paper": 0.3625,
+   "first_run": 0.325,
+   "blind": 0.385,
+   "blind_A": 0.52,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.06
+  },
+  {
+   "rcept_no": "20230220002442",
+   "missing": false,
+   "S_paper": 0.425,
+   "first_run": 0.425,
+   "blind": 0.485,
+   "blind_A": 0.52,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.06
+  },
+  {
+   "rcept_no": "20230717000153",
+   "missing": false,
+   "S_paper": 0.41,
+   "first_run": 0.41,
+   "blind": 0.45,
+   "blind_A": 0.55,
+   "blind_B": 0.35,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.04
+  },
+  {
+   "rcept_no": "20230227005907",
+   "missing": false,
+   "S_paper": 0.5125,
+   "first_run": 0.55,
+   "blind": 0.525,
+   "blind_A": 0.6,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": -0.025
+  },
+  {
+   "rcept_no": "20221220000359",
+   "missing": false,
+   "S_paper": 0.44,
+   "first_run": 0.43,
+   "blind": 0.435,
+   "blind_A": 0.57,
+   "blind_B": 0.3,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.005
+  },
+  {
+   "rcept_no": "20240905000378",
+   "missing": false,
+   "S_paper": 0.325,
+   "first_run": 0.35,
+   "blind": 0.31,
+   "blind_A": 0.4,
+   "blind_B": 0.22,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.04
+  },
+  {
+   "rcept_no": "20240527000411",
+   "missing": false,
+   "S_paper": 0.7,
+   "first_run": 0.675,
+   "blind": 0.685,
+   "blind_A": 0.62,
+   "blind_B": 0.75,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.01
+  },
+  {
+   "rcept_no": "20241128001098",
+   "missing": false,
+   "S_paper": 0.37,
+   "first_run": 0.34,
+   "blind": 0.475,
+   "blind_A": 0.6,
+   "blind_B": 0.35,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.135
+  },
+  {
+   "rcept_no": "20240913000790",
+   "missing": false,
+   "S_paper": 0.2,
+   "first_run": 0.2,
+   "blind": 0.2,
+   "blind_A": 0.22,
+   "blind_B": 0.18,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20240712000536",
+   "missing": false,
+   "S_paper": 0.33,
+   "first_run": 0.31,
+   "blind": 0.315,
+   "blind_A": 0.45,
+   "blind_B": 0.18,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.005
+  },
+  {
+   "rcept_no": "20240328001206",
+   "missing": false,
+   "S_paper": 0.61,
+   "first_run": 0.62,
+   "blind": 0.575,
+   "blind_A": 0.55,
+   "blind_B": 0.6,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.045
+  },
+  {
+   "rcept_no": "20240507000418",
+   "missing": false,
+   "S_paper": 0.76,
+   "first_run": 0.76,
+   "blind": 0.76,
+   "blind_A": 0.72,
+   "blind_B": 0.8,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20221207000168",
+   "missing": false,
+   "S_paper": 0.305,
+   "first_run": 0.36,
+   "blind": 0.35,
+   "blind_A": 0.4,
+   "blind_B": 0.3,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.01
+  },
+  {
+   "rcept_no": "20240919000195",
+   "missing": false,
+   "S_paper": 0.4875,
+   "first_run": 0.5,
+   "blind": 0.575,
+   "blind_A": 0.55,
+   "blind_B": 0.6,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.075
+  },
+  {
+   "rcept_no": "20231024000290",
+   "missing": false,
+   "S_paper": 0.4425,
+   "first_run": 0.435,
+   "blind": 0.49,
+   "blind_A": 0.58,
+   "blind_B": 0.4,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.055
+  },
+  {
+   "rcept_no": "20230322000784",
+   "missing": false,
+   "S_paper": 0.375,
+   "first_run": 0.375,
+   "blind": 0.4,
+   "blind_A": 0.55,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.025
+  },
+  {
+   "rcept_no": "20240530001366",
+   "missing": false,
+   "S_paper": 0.2075,
+   "first_run": 0.215,
+   "blind": 0.225,
+   "blind_A": 0.3,
+   "blind_B": 0.15,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.01
+  },
+  {
+   "rcept_no": "20221019000371",
+   "missing": false,
+   "S_paper": 0.765,
+   "first_run": 0.78,
+   "blind": 0.78,
+   "blind_A": 0.76,
+   "blind_B": 0.8,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20250312000924",
+   "missing": false,
+   "S_paper": 0.3875,
+   "first_run": 0.39,
+   "blind": 0.41,
+   "blind_A": 0.52,
+   "blind_B": 0.3,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.02
+  },
+  {
+   "rcept_no": "20240923000401",
+   "missing": false,
+   "S_paper": 0.45,
+   "first_run": 0.45,
+   "blind": 0.525,
+   "blind_A": 0.6,
+   "blind_B": 0.45,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.075
+  },
+  {
+   "rcept_no": "20230315000824",
+   "missing": false,
+   "S_paper": 0.66,
+   "first_run": 0.635,
+   "blind": 0.635,
+   "blind_A": 0.62,
+   "blind_B": 0.65,
+   "has_block": true,
+   "grp": "payout_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20230310000915",
+   "missing": false,
+   "S_paper": 0.43,
+   "first_run": 0.46,
+   "blind": 0.41,
+   "blind_A": 0.42,
+   "blind_B": 0.4,
+   "has_block": true,
+   "grp": "payout_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.05
+  },
+  {
+   "rcept_no": "20240912000510",
+   "missing": false,
+   "S_paper": 0.4125,
+   "first_run": 0.415,
+   "blind": 0.45,
+   "blind_A": 0.58,
+   "blind_B": 0.32,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.035
+  },
+  {
+   "rcept_no": "20250331003796",
+   "missing": false,
+   "S_paper": 0.6825,
+   "first_run": 0.69,
+   "blind": 0.68,
+   "blind_A": 0.58,
+   "blind_B": 0.78,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.01
+  },
+  {
+   "rcept_no": "20221104000129",
+   "missing": false,
+   "S_paper": 0.985,
+   "first_run": 0.985,
+   "blind": 0.98,
+   "blind_A": 0.97,
+   "blind_B": 0.99,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 1,
+   "strength": 0,
+   "diff": -0.005
+  },
+  {
+   "rcept_no": "20221017000174",
+   "missing": false,
+   "S_paper": 0.6,
+   "first_run": 0.625,
+   "blind": 0.525,
+   "blind_A": 0.45,
+   "blind_B": 0.6,
+   "has_block": false,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": -0.1
+  },
+  {
+   "rcept_no": "20240213001036",
+   "missing": false,
+   "S_paper": 0.35,
+   "first_run": 0.34,
+   "blind": 0.325,
+   "blind_A": 0.4,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": -0.015
+  },
+  {
+   "rcept_no": "20231011000371",
+   "missing": false,
+   "S_paper": 0.285,
+   "first_run": 0.28,
+   "blind": 0.275,
+   "blind_A": 0.3,
+   "blind_B": 0.25,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": -0.005
+  },
+  {
+   "rcept_no": "20241218000346",
+   "missing": false,
+   "S_paper": 0.9225,
+   "first_run": 0.915,
+   "blind": 0.915,
+   "blind_A": 0.85,
+   "blind_B": 0.98,
+   "has_block": false,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": 0.0
+  },
+  {
+   "rcept_no": "20230809000376",
+   "missing": false,
+   "S_paper": 0.745,
+   "first_run": 0.74,
+   "blind": 0.76,
+   "blind_A": 0.7,
+   "blind_B": 0.82,
+   "has_block": true,
+   "grp": "binding",
+   "sale_plan": 0,
+   "strength": 3,
+   "diff": 0.02
+  },
+  {
+   "rcept_no": "20241018000457",
+   "missing": false,
+   "S_paper": 0.695,
+   "first_run": 0.7,
+   "blind": 0.675,
+   "blind_A": 0.6,
+   "blind_B": 0.75,
+   "has_block": true,
+   "grp": "none",
+   "sale_plan": 0,
+   "strength": 0,
+   "diff": -0.025
+  },
+  {
+   "rcept_no": "20230609000539",
+   "missing": false,
+   "S_paper": 0.18,
+   "first_run": 0.185,
+   "blind": 0.21,
+   "blind_A": 0.27,
+   "blind_B": 0.15,
+   "has_block": true,
+   "grp": "soft_only",
+   "sale_plan": 0,
+   "strength": 1,
+   "diff": 0.025
+  }
+ ],
+ "evidence_quotes_with_block_phrases": {
+  "original_runs": 54,
+  "original_responses": 88,
+  "blind_runs": 0,
+  "blind_responses": 88
+ },
+ "text_length_check": true,
+ "checks": [
+  {
+   "expectation": "(1) 44 filings, 42 blocks removed, both models parsed for all (none missing)",
+   "pass": true,
+   "value": [
+    44,
+    42,
+    0
+   ]
+  },
+  {
+   "expectation": "(2) corr(blind, first-run) >= 0.6",
+   "pass": true,
+   "value": 0.9778
+  },
+  {
+   "expectation": "(3) paired mean diff in [-0.05, 0.10]; soft-only and binding diffs > 0; sale-plan filing diff < 0",
+   "pass": false,
+   "value": {
+    "paired": 0.0161,
+    "soft": 0.0315,
+    "binding": 0.0131,
+    "sale": {
+     "n": 2,
+     "first_run": [
+      0.97,
+      0.985
+     ],
+     "blind": [
+      0.965,
+      0.98
+     ],
+     "paper_S": [
+      0.97,
+      0.985
+     ]
+    }
+   }
+  },
+  {
+   "expectation": "(3b, post hoc, added after the first analysis when the none group was found to hold two scored sale-plan filings) paired mean diff in [-0.05, 0.10]; soft-only and binding diffs > 0; every sale-plan filing's diff <= 0",
+   "pass": true,
+   "value": {
+    "paired": 0.0161,
+    "n_sale_plan": 2,
+    "sale_diffs": [
+     -0.005,
+     -0.005
+    ]
+   }
+  },
+  {
+   "expectation": "(4) blind post mean - pre first-run mean within +/- 0.10",
+   "pass": true,
+   "value": {
+    "diff": -0.0021,
+    "ci95": [
+     -0.0692,
+     0.0672
+    ],
+    "mannwhitney_p": 0.9700305360665388
+   }
+  },
+  {
+   "expectation": "(5) blind soft-vs-none gap in [-0.15, 0.05]; binding-vs-soft within +/- 0.15",
+   "pass": false,
+   "value": {
+    "soft_vs_none": -0.1823,
+    "binding_vs_soft": 0.0183,
+    "binding_vs_none": -0.164
+   }
+  },
+  {
+   "expectation": "(6) every parsed p in [0, 100]",
+   "pass": true,
+   "value": true
+  }
+ ],
+ "n_pass": 5,
+ "n_checks": 7
+}

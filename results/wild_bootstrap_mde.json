@@ -1,0 +1,240 @@
+{
+ "generated": "2026-11-28T12:19:06",
+ "expectations_preregistered": "(written 2026-11-25 before the first run; a value outside its range is investigated before use, not reported as a finding):\n  size check   rejection rate in [0.02, 0.09] (Webb, G = 10)\n  A            p_wild(year) in [0.001, 0.10]; p_wild(firm) in [0.001, 0.05]   (analytic: HC1 .003, firm .003, year < .001)\n  B            p_wild(year) <= 0.02\n  C            p_wild in [0.08, 0.40] (stays non-significant; HC1 p .141)\n  D            p_wild(soft vs none) in [0.005, 0.10]   (Mann\u2013Whitney .023)\n  E            p_wild(year) <= 0.02 and p_wild(firm) <= 0.02   (analytic HC1 .004; year-cluster < .001)",
+ "specs": {
+  "A_did_2017_2026": {
+   "n": 279,
+   "n_post": 65,
+   "coef_pp": 6.449,
+   "year_clusters": {
+    "coef": 0.06448588313158533,
+    "se_analytic": 0.01510167926120555,
+    "t": 4.270113410317357,
+    "p_wild": 0.0106010601060106,
+    "G": 10,
+    "weights": "Webb six-point",
+    "B": 9999,
+    "p_analytic_normal": 1.953735955684266e-05
+   },
+   "firm_clusters": {
+    "coef": 0.06448588313158533,
+    "se_analytic": 0.021888791378331444,
+    "t": 2.9460686986775517,
+    "p_wild": 0.0053005300530053,
+    "G": 248,
+    "weights": "Rademacher",
+    "B": 9999,
+    "p_analytic_normal": 0.0032184091073639287
+   }
+  },
+  "B_did_2001_2026": {
+   "n": 762,
+   "n_post": 65,
+   "coef_pp": 7.57,
+   "year_clusters": {
+    "coef": 0.07570498502334522,
+    "se_analytic": 0.014575121117408645,
+    "t": 5.194123905627278,
+    "p_wild": 0.010401040104010401,
+    "G": 26,
+    "weights": "Rademacher",
+    "B": 9999,
+    "p_analytic_normal": 2.0568612346671955e-07
+   },
+   "firm_clusters": {
+    "coef": 0.07570498502334522,
+    "se_analytic": 0.020823172093611172,
+    "t": 3.635612512974069,
+    "p_wild": 0.00030003000300030005,
+    "G": 576,
+    "weights": "Rademacher",
+    "B": 9999,
+    "p_analytic_normal": 0.00027732092035459566
+   }
+  },
+  "C_moneyness_post_captive": {
+   "n": 33,
+   "with_prereturn_controls": {
+    "coef": 0.5928398562493349,
+    "se_analytic": 0.402867309306179,
+    "t": 1.4715511597859057,
+    "p_wild": 0.2917291729172917,
+    "G": 33,
+    "weights": "Rademacher (by observation)",
+    "B": 9999,
+    "p_analytic_normal": 0.14114212265346904
+   },
+   "no_controls": {
+    "coef": 0.38935317550993065,
+    "se_analytic": 0.28480139170100793,
+    "t": 1.3671041885872663,
+    "p_wild": 0.26612661266126614,
+    "G": 33,
+    "weights": "Rademacher (by observation)",
+    "B": 9999,
+    "p_analytic_normal": 0.1715926505902421
+   }
+  },
+  "D_protection_block_signal": {
+   "n": 44,
+   "n_by_group": {
+    "none_or_recital": 11,
+    "soft": 25,
+    "binding": 8
+   },
+   "soft_vs_none": {
+    "coef": -0.20884545454545445,
+    "se_analytic": 0.08563539716525925,
+    "t": -2.4387748694902918,
+    "p_wild": 0.0315031503150315,
+    "G": 44,
+    "weights": "Rademacher (by observation)",
+    "B": 9999,
+    "p_analytic_normal": 0.014737146198745332
+   },
+   "binding_vs_none": {
+    "coef": -0.18204545454545357,
+    "se_analytic": 0.1011700736689871,
+    "t": -1.7994002370807622,
+    "p_wild": 0.09900990099009901,
+    "G": 44,
+    "weights": "Rademacher (by observation)",
+    "B": 9999,
+    "p_analytic_normal": 0.07195539211268431
+   },
+   "mean_gap_soft_minus_none": -0.20884545454545456
+  },
+  "E_rank_return_on_signal_spec3": {
+   "n": 559,
+   "coef": -0.195,
+   "year_clusters": {
+    "coef": -0.19499101616910977,
+    "se_analytic": 0.05144402593442661,
+    "t": -3.790352963775737,
+    "p_wild": 0.0008000800080008001,
+    "G": 24,
+    "weights": "Rademacher",
+    "B": 9999,
+    "p_analytic_normal": 0.0001504333629531729
+   },
+   "firm_clusters": {
+    "coef": -0.19499101616910977,
+    "se_analytic": 0.06703861778483969,
+    "t": -2.9086371797660426,
+    "p_wild": 0.0039003900390039005,
+    "G": 443,
+    "weights": "Rademacher",
+    "B": 9999,
+    "p_analytic_normal": 0.003630078771189149
+   },
+   "hc_wild_by_observation": {
+    "coef": -0.19499101616910977,
+    "se_analytic": 0.06791490520135074,
+    "t": -2.8711078310572633,
+    "p_wild": 0.0047004700470047005,
+    "G": 559,
+    "weights": "Rademacher (by observation)",
+    "B": 9999,
+    "p_analytic_normal": 0.004090359685073874
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "identity A: coefficient reproduces code/32 (+6.449 pp)",
+   "pass": true,
+   "detail": {
+    "here": 6.449,
+    "published": 6.449
+   }
+  },
+  {
+   "check": "size: wild bootstrap rejects 2\u20139 % under the null (G = 10)",
+   "pass": true,
+   "detail": {
+    "n_sim": 300,
+    "rejection_rate_wild_5pct": 0.06333333333333334,
+    "rejection_rate_analytic_cr1_normal_5pct": 0.10333333333333333,
+    "G": 10
+   }
+  },
+  {
+   "check": "identity C: slope reproduces code/32 (0.5928, n 33)",
+   "pass": true,
+   "detail": {
+    "here": 0.5928,
+    "published": 0.5928,
+    "n": 33
+   }
+  },
+  {
+   "check": "identity D: soft-vs-none coefficient equals the mean gap of the strength groups",
+   "pass": true,
+   "detail": {
+    "coef": -0.2088,
+    "gap": -0.2088
+   }
+  },
+  {
+   "check": "identity E: coefficient reproduces code/19 spec 3 (-0.195)",
+   "pass": true,
+   "detail": {
+    "here": -0.195,
+    "published": -0.195,
+    "n": 559
+   }
+  },
+  {
+   "check": "expectation A_year_in_[0.001,0.10]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation A_firm_in_[0.001,0.05]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation B_year_le_0.02",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation C_in_[0.08,0.40]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation D_soft_in_[0.005,0.10]",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation E_year_le_0.02",
+   "pass": true,
+   "detail": null
+  },
+  {
+   "check": "expectation E_firm_le_0.02",
+   "pass": true,
+   "detail": null
+  }
+ ],
+ "size_check": {
+  "n_sim": 300,
+  "rejection_rate_wild_5pct": 0.06333333333333334,
+  "rejection_rate_analytic_cr1_normal_5pct": 0.10333333333333333,
+  "G": 10
+ },
+ "expectation_check": {
+  "A_year_in_[0.001,0.10]": true,
+  "A_firm_in_[0.001,0.05]": true,
+  "B_year_le_0.02": true,
+  "C_in_[0.08,0.40]": true,
+  "D_soft_in_[0.005,0.10]": true,
+  "E_year_le_0.02": true,
+  "E_firm_le_0.02": true
+ },
+ "n_pass": 12,
+ "n_checks": 12
+}

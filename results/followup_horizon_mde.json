@@ -1,0 +1,206 @@
+{
+ "generated": "2026-11-28T00:58:58+09:00",
+ "expectations_preregistered": "(2026-11-28 00:57 KST, written before the run; the full tracking files' distributions were inspected\nfirst — first changes up to 13 years after the division, last reports up to 21 years after — so these are expectations for the\nGate-1 subsample, not blind):\n  (1) the Gate-1 sample reproduces the manuscript's count of labelled divisions with two scores (the ValN macro, 579 in paper/tables/numbers.tex; outside = bug);\n  (2) the longest follow-up of a disposed division exceeds six years (some first changes are recorded 7-13 years after the division);\n  (3) the longest follow-up of a retained division is at least 15 years (2001-2010 divisions retained through reports to fiscal 2025);\n  (4) at least 85 percent of disposed divisions have a first change within six fiscal years of the division (the tail beyond six is small);\n  (5) the median follow-up of retained divisions exceeds the median follow-up of disposed divisions (retained ones are followed to\n      the latest report; disposed ones stop at the change).",
+ "definitions": "disposed: first_change_fy - division_year; retained: last tracked fiscal year - division_year; fiscal years",
+ "n_sample": 579,
+ "n_disposed": 401,
+ "n_retained": 178,
+ "disposed": {
+  "n": 401,
+  "n_with_followup": 401,
+  "n_upper_bound_only": 77,
+  "min": 0,
+  "median": 1.0,
+  "p90": 5.0,
+  "max": 13,
+  "share_within_6": 0.9900249376558603,
+  "n_beyond_6": 4,
+  "distribution": {
+   "0": 163,
+   "1": 95,
+   "2": 38,
+   "3": 25,
+   "4": 28,
+   "5": 23,
+   "6": 25,
+   "7": 3,
+   "13": 1
+  }
+ },
+ "retained": {
+  "n": 178,
+  "n_with_followup": 178,
+  "n_upper_bound_only": 0,
+  "min": 0,
+  "median": 5.0,
+  "p90": 8.0,
+  "max": 10,
+  "share_within_6": 0.6067415730337079,
+  "n_beyond_6": 70,
+  "distribution": {
+   "0": 17,
+   "1": 19,
+   "2": 12,
+   "3": 20,
+   "4": 13,
+   "5": 16,
+   "6": 11,
+   "7": 21,
+   "8": 44,
+   "9": 3,
+   "10": 2
+  }
+ },
+ "all": {
+  "n": 579,
+  "n_with_followup": 579,
+  "n_upper_bound_only": 77,
+  "min": 0,
+  "median": 1.0,
+  "p90": 7.0,
+  "max": 13,
+  "share_within_6": 0.8721934369602763,
+  "n_beyond_6": 74,
+  "distribution": {
+   "0": 180,
+   "1": 114,
+   "2": 50,
+   "3": 45,
+   "4": 41,
+   "5": 39,
+   "6": 36,
+   "7": 24,
+   "8": 44,
+   "9": 3,
+   "10": 2,
+   "13": 1
+  }
+ },
+ "by_period": {
+  "2001-2016": {
+   "disposed": {
+    "n": 257,
+    "n_with_followup": 257,
+    "n_upper_bound_only": 0,
+    "min": 0,
+    "median": 1.0,
+    "p90": 4.0,
+    "max": 13,
+    "share_within_6": 0.9844357976653697,
+    "n_beyond_6": 4,
+    "distribution": {
+     "0": 116,
+     "1": 68,
+     "2": 27,
+     "3": 15,
+     "4": 12,
+     "5": 7,
+     "6": 8,
+     "7": 3,
+     "13": 1
+    }
+   },
+   "retained": {
+    "n": 88,
+    "n_with_followup": 88,
+    "n_upper_bound_only": 0,
+    "min": 0,
+    "median": 7.5,
+    "p90": 8.0,
+    "max": 10,
+    "share_within_6": 0.3522727272727273,
+    "n_beyond_6": 57,
+    "distribution": {
+     "0": 10,
+     "1": 8,
+     "2": 3,
+     "3": 4,
+     "4": 1,
+     "5": 4,
+     "6": 1,
+     "7": 13,
+     "8": 39,
+     "9": 3,
+     "10": 2
+    }
+   }
+  },
+  "2017+": {
+   "disposed": {
+    "n": 144,
+    "n_with_followup": 144,
+    "n_upper_bound_only": 77,
+    "min": 0,
+    "median": 1.0,
+    "p90": 6.0,
+    "max": 6,
+    "share_within_6": 1.0,
+    "n_beyond_6": 0,
+    "distribution": {
+     "0": 47,
+     "1": 27,
+     "2": 11,
+     "3": 10,
+     "4": 16,
+     "5": 16,
+     "6": 17
+    }
+   },
+   "retained": {
+    "n": 90,
+    "n_with_followup": 90,
+    "n_upper_bound_only": 0,
+    "min": 0,
+    "median": 4.0,
+    "p90": 7.0,
+    "max": 8,
+    "share_within_6": 0.8555555555555555,
+    "n_beyond_6": 13,
+    "distribution": {
+     "0": 7,
+     "1": 11,
+     "2": 9,
+     "3": 16,
+     "4": 12,
+     "5": 12,
+     "6": 10,
+     "7": 8,
+     "8": 5
+    }
+   }
+  }
+ },
+ "latest_fiscal_year_tracked": 2025,
+ "checks": [
+  {
+   "expectation": "(1) sample count equals the manuscript's labelled-with-two-scores count (ValN = 579)",
+   "pass": true,
+   "value": 579
+  },
+  {
+   "expectation": "(2) longest disposed follow-up > 6",
+   "pass": true,
+   "value": 13
+  },
+  {
+   "expectation": "(3) longest retained follow-up >= 15",
+   "pass": false,
+   "value": 10
+  },
+  {
+   "expectation": "(4) >= 85% of disposed first changes within 6 fiscal years",
+   "pass": true,
+   "value": 0.99
+  },
+  {
+   "expectation": "(5) median retained follow-up > median disposed follow-up",
+   "pass": true,
+   "value": [
+    5.0,
+    1.0
+   ]
+  }
+ ],
+ "n_pass": 4,
+ "n_checks": 5
+}

@@ -17,6 +17,7 @@ dictionary built after reading all 61 post-reform blocks (2026-11-10; the 66 pos
 Strength index: 3 = charter_vote; 2 = no_listing_horizon; 1 = unlisted_soft or payout_policy; 0 otherwise (sale_plan is reported separately).
 Associations (descriptive, n ~ 60): strength and sale_plan vs the disposal signal S, the announcement CAR (32's file), the realised early
 disposal where labels exist. Pre-reform filings are scanned to confirm the block's absence (paper: protection statements in 0.5% of filings).
+Corrections 2026-11-28 (found while preparing the block-redacted re-reading, code/51): (i) the sale_plan pattern required 매각 to be followed directly by 을/할; filing 20250318001189 writes "매각 할 예정" with a space and was classified 'none'; the pattern now allows whitespace and the verb 양도 (filing 20221104000129 transfers 67.5% to buyers for about 43 bn won); (ii) the block was taken from the FIRST pattern match, but a corrected filing can carry the item three times (a form-change note, the block, a copy in the attached plan) — the longest body is now taken (20230227006118: a soft no-listing statement with a payout policy had been read as the form-change note); (iii) the 'none' rule treated any body starting with 서식변경 as a recital — the form-change prefix is now stripped and what follows is classified (20221207000168: a soft statement with a payout policy). The csv is re-emitted with today's stamp and every reader points to it; code/46 and code/49 are rerun on it.
 Pre-registered expectations (2026-11-10): blocks found in >= 55 of 66 post-reform filings and in <= 3 pre-reform filings; sale_plan filings
 have the highest mean S (> 0.7) and the highest realised early-disposal share; charter_vote filings the lowest S (< 0.4); CAR by category:
 no prior, recorded.
@@ -32,11 +33,12 @@ NEXT = r"(?=(?:\n\s*|(?<=[.。])\s*)\d{1,2}\s*\.\s*(기타|증권신고서|향�
 BLK = re.compile(r"\d{1,2}\s*\.\s*물적분할의\s*경우\s*주주보호방안(.*?)" + NEXT, re.S)
 PLAN = re.compile(r"\d{1,2}\s*\.\s*향후\s*회사구조개편에\s*관한\s*계획(.*?)" + NEXT, re.S)
 CAT = {"charter_vote": r"특별결의", "no_listing_horizon": r"[35]\s*년[^。]{0,60}?상장[^。]{0,40}?(계획이\s*없|신청하지\s*않|신청할\s*계획)", "unlisted_soft": r"비상장(을|으로|회사로|법인으로)?\s*(유지|하여|함으로써)",
-       "sale_plan": r"매각(을|할)?\s*(예정|추진)", "payout_policy": r"배당|자기주식|자사주|주주환원", "disclosure_commit": r"공시하여|정보\s*비대칭|IR\s*활동", "consult_shareholders": r"주주와의\s*소통|의견을\s*폭\s*넓게", "appraisal_only": r"주식매수청구권"}
+       "sale_plan": r"(매각|양도)\s*(을|할|하고,?)?\s*[^。.]{0,30}?(예정|추진)", "payout_policy": r"배당|자기주식|자사주|주주환원", "disclosure_commit": r"공시하여|정보\s*비대칭|IR\s*활동", "consult_shareholders": r"주주와의\s*소통|의견을\s*폭\s*넓게", "appraisal_only": r"주식매수청구권"}
 def classify(body):
     b = re.sub(r"\s+", " ", body or "").strip()
+    b = re.sub(r"^[-\s]*(공시서식\s*개정에\s*따른\s*변경|서식\s*변경)[-\s:]*", "", b).strip()   # 2026-11-28: a form-change note may be followed by the block's substance ("서식변경 - (1) 분할신설회사는 비상장으로 하여 …"); classify what follows it
     flags = {k: bool(re.search(p, b)) for k, p in CAT.items()}
-    if not b or re.fullmatch(r"[-\s]*(해당사항이?\s*없습니다\.?|해당사항\s*없음|서식변경.*|공시서식 개정에 따른 변경)[-\s]*", b): flags = {k: False for k in CAT}; flags["none"] = True
+    if not b or re.fullmatch(r"[-\s]*(해당사항이?\s*없습니다\.?|해당사항\s*없음)[-\s]*", b): flags = {k: False for k in CAT}; flags["none"] = True
     else: flags["none"] = not any(flags[k] for k in CAT if k != "appraisal_only") and not flags["appraisal_only"]
     if flags.get("appraisal_only") and any(flags[k] for k in CAT if k != "appraisal_only"): flags["appraisal_only"] = False   # appraisal mention beside a real measure is not "only"
     strength = 3 if flags["charter_vote"] else 2 if flags["no_listing_horizon"] else 1 if (flags["unlisted_soft"] or flags["payout_policy"]) else 0
@@ -47,7 +49,7 @@ for r in dd:
     e = idx.get(r["rcept_no"]); p = e and e.get("path"); t = open(f"{P}/{p}", encoding="utf-8", errors="replace").read() if p and os.path.exists(f"{P}/{p}") else None
     rec = {"rcept_no": r["rcept_no"], "corp_name": r["corp_name"], "corp_cls": r["corp_cls"], "date": r["rcept_no"][:8], "post": int(r["rcept_no"][:8] >= "20221001"), "has_text": t is not None}
     if t is None: rows.append(rec); continue
-    m = BLK.search(t); mp = PLAN.search(t)
+    ms = list(BLK.finditer(t)); m = max(ms, key=lambda x: len(x.group(1).strip())) if ms else None; mp = PLAN.search(t)   # 2026-11-28: a corrected filing can carry the item several times (a form-change note, the block, and a copy in the attached division plan); take the longest body, not the first
     rec["has_block"] = bool(m); rec["block_chars"] = len(m.group(1).strip()) if m else 0
     flags, strength, body = classify(m.group(1) if m else "")
     rec.update({f"c_{k}": int(v) for k, v in flags.items()}); rec["strength"] = strength if m else 0; rec["block_text"] = body[:1500]

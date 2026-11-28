@@ -1,0 +1,82 @@
+{
+ "generated": "2026-11-28T12:18:19+09:00",
+ "expectations_preregistered": "(2026-11-27, written before the run; outside = bug first):\n  (1) post-reform: 66 filings, 44 with a signal (the counts the manuscript prints);\n  (2) every post-reform filing without a signal has an unresolved or non-classifiable outcome in the tracking file (too_recent,\n      unmatched, merged_back_into_parent, liquidated, majority_disposed_or_dropped) — none is a resolved disposed/retained case that\n      the models simply did not read;\n  (3) \"too recent\" is the largest reason after the reform (at least half of the 22);\n  (4) by group: binding 8 of 10, soft only 21 of 25, none-or-no-block 13 of 29 scored (Table 9, Panel B);\n      [2026-11-28: after code/33's classifier correction two filings moved from none to soft only (8/10, 23/27, 11/27); the original check is kept and fails by construction, and a second check compares the counts with the regenerated macros]\n  (5) before the reform (2017-01 to 2022-09) the share with a signal exceeds 85 percent, since those filings are old enough to be labelled.",
+ "rule": "a two-model signal exists only for filings with a resolved outcome label and a fetched text at the time of the model runs (code/04_llm_judge.py)",
+ "by_period": {
+  "pre_2017_to_2022_09": {
+   "n": 228,
+   "with_signal": 212,
+   "share_with_signal": 0.93,
+   "without_signal_by_outcome": {
+    "unmatched": 6,
+    "merged_back_into_parent": 6,
+    "liquidated": 2,
+    "majority_disposed_or_dropped": 1,
+    "ipo_listed": 1
+   },
+   "without_signal_resolved_outcome": 1
+  },
+  "post_2022_10_onward": {
+   "n": 66,
+   "with_signal": 44,
+   "share_with_signal": 0.667,
+   "without_signal_by_outcome": {
+    "too_recent": 15,
+    "unmatched": 5,
+    "merged_back_into_parent": 1,
+    "majority_disposed_or_dropped": 1
+   },
+   "without_signal_resolved_outcome": 0
+  }
+ },
+ "post_by_group": {
+  "binding": {
+   "n": 10,
+   "with_signal": 8,
+   "share_with_signal": 0.8,
+   "without_signal_by_outcome": {
+    "too_recent": 2
+   },
+   "without_signal_resolved_outcome": 0
+  },
+  "soft only": {
+   "n": 27,
+   "with_signal": 23,
+   "share_with_signal": 0.852,
+   "without_signal_by_outcome": {
+    "too_recent": 3,
+    "unmatched": 1
+   },
+   "without_signal_resolved_outcome": 0
+  },
+  "payout only": {
+   "n": 2,
+   "with_signal": 2,
+   "share_with_signal": 1.0,
+   "without_signal_by_outcome": {},
+   "without_signal_resolved_outcome": 0
+  },
+  "none or no block": {
+   "n": 27,
+   "with_signal": 11,
+   "share_with_signal": 0.407,
+   "without_signal_by_outcome": {
+    "too_recent": 10,
+    "unmatched": 4,
+    "merged_back_into_parent": 1,
+    "majority_disposed_or_dropped": 1
+   },
+   "without_signal_resolved_outcome": 0
+  }
+ },
+ "expectation_check": {
+  "post_66_and_44": true,
+  "no_unscored_post_filing_has_a_resolved_outcome": true,
+  "too_recent_at_least_half_of_unscored_post": true,
+  "groups_8of10_21of25_13of29 (2026-11-27 expectation; after the 2026-11-28 classifier correction of code/33 the groups are 8 of 10, 23 of 27, 11 of 27 — see groups_after_correction)": false,
+  "pre_share_above_0.85": true,
+  "groups_after_correction (2026-11-28): the scored counts equal the ProtBindNS / ProtSoftOnlyNS / ProtNoneXNS macros and the totals the ProtBindN / ProtSoftOnlyN / ProtNoneXN macros": true
+ },
+ "n_pass": 5,
+ "n_checks": 6
+}

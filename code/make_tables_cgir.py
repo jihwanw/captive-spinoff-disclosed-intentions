@@ -235,7 +235,7 @@ for k, v in (("ProtectPre", pct(PP["filings_mention_protection"]["share_pre"], 1
 # ---------------- supporting tables
 b, f, d_ = LS["baseline"], LS["flip_to_retained"], LS["drop_eleven"]
 body = ["\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6.2cm}rrr}", "\\toprule", " & Labels as used & Eleven set to retained & Eleven dropped \\\\", "\\midrule",
-        f"Clean-label events with returns & {b['n_clean']} & {f['n_clean']} & {d_['n_clean']} \\\\", f"Disposed share (\\%) & {pct(b['disposed_share'], 1)} & {pct(f['disposed_share'], 1)} & {pct(d_['disposed_share'], 1)} \\\\",
+        f"Listed-parent events with a signal and a clean label & {b['n_clean']} & {f['n_clean']} & {d_['n_clean']} \\\\", f"Disposed share (\\%) & {pct(b['disposed_share'], 1)} & {pct(f['disposed_share'], 1)} & {pct(d_['disposed_share'], 1)} \\\\",
         f"AUC, two-model disposal score (pooled; 2017+) & {r(b['gate1_auc_two_model'])}; {r(b['gate1_auc_2017plus'])} & {r(f['gate1_auc_two_model'])}; {r(f['gate1_auc_2017plus'])} & {r(d_['gate1_auc_two_model'])}; {r(d_['gate1_auc_2017plus'])} \\\\",
         f"Disposed $-$ retained, one-year BHAR (\\%) [MW $p$] & {pct(b['bhar1y_disposed_vs_retained']['diff'], 1, True)} [{p(b['bhar1y_disposed_vs_retained']['mannwhitney_p'])}] & {pct(f['bhar1y_disposed_vs_retained']['diff'], 1, True)} [{p(f['bhar1y_disposed_vs_retained']['mannwhitney_p'])}] & {pct(d_['bhar1y_disposed_vs_retained']['diff'], 1, True)} [{p(d_['bhar1y_disposed_vs_retained']['mannwhitney_p'])}] \\\\",
         f"Early $-$ never, one-year BHAR (\\%) [MW $p$] & {pct(b['bhar1y_early_vs_never']['diff'], 1, True)} [{p(b['bhar1y_early_vs_never']['mannwhitney_p'])}] & {pct(f['bhar1y_early_vs_never']['diff'], 1, True)} [{p(f['bhar1y_early_vs_never']['mannwhitney_p'])}] & {pct(d_['bhar1y_early_vs_never']['diff'], 1, True)} [{p(d_['bhar1y_early_vs_never']['mannwhitney_p'])}] \\\\",
@@ -243,6 +243,7 @@ body = ["\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6.2cm}rrr}", "\\topr
         f"Disposal rate, low / high block tercile (\\%) & {pct(b['disposal_rate_by_block_tercile']['low'], 0)} / {pct(b['disposal_rate_by_block_tercile']['high'], 0)} & {pct(f['disposal_rate_by_block_tercile']['low'], 0)} / {pct(f['disposal_rate_by_block_tercile']['high'], 0)} & {pct(d_['disposal_rate_by_block_tercile']['low'], 0)} / {pct(d_['disposal_rate_by_block_tercile']['high'], 0)} \\\\",
         "\\bottomrule", "\\end{tabular}"]
 w("S_label_sensitivity", "\n".join(body), "label_sensitivity_20261025.json")
+mac("SensAUCBase", r(b["gate1_auc_two_model"])); mac("SensAUCFlip", r(f["gate1_auc_two_model"]))   # 2026-11-27 (focused review r4, D3): the SI text cites the two AUCs instead of asserting a direction
 kv = PC["krx_vs_compustat_2017plus"]
 body = ["\\begin{tabular}{>{\\raggedright\\arraybackslash}p{11cm}r}", "\\toprule", "Price-source cross-check and screen & \\\\", "\\midrule",
         f"2017+ events priced in both sources & {kv['events_compared']} \\\\", f"Trading days compared & {kv['days_compared']:,} \\\\", f"Median correlation of daily returns & {r(kv['median_corr'], 4)} \\\\", f"Share of days on which the two sources differ by more than 1 pp (\\%) & {pct(kv['share_days_abs_diff_gt_1pct'], 1)} \\\\", f"Share of events with correlation below 0.95 (\\%) & {pct(kv['share_events_corr_below_0_95'], 1)} \\\\",
@@ -252,8 +253,15 @@ w("S_price_sources", "\n".join(body), "price_coverage_compustat_20261024.json; b
 body = ["\\begin{tabular}{>{\\raggedright\\arraybackslash}p{6.6cm}>{\\raggedright\\arraybackslash}p{3.2cm}>{\\raggedright\\arraybackslash}p{4.2cm}}", "\\toprule", "Pre-announcement ownership of the parent & DART table (2016+) & Annual-report extraction (pre-2016) \\\\", "\\midrule",
         f"Events with a usable record & {OC['status']['ok']} & {OA['n_both_models']} passages; {OA['largest_pct']['n']} with figures \\\\", f"Median controlling block (\\%) & {r(OC['block_ex_treasury_pct']['median'], 1)} & see the main text (block terciles) \\\\",
         f"Two-extractor agreement: largest holder within 0.5 pp & -- & {OA['largest_pct']['within_0_5pp']} / {OA['largest_pct']['n']} \\\\", f"Two-extractor agreement: block within 1 pp & -- & {OA['block_pct']['within_1pp']} / {OA['block_pct']['n']} \\\\",
-        f"Records excluded for internal or cross-extractor disagreement & {OC['rowsum_vs_total_disagree']} & {len(OA['block_disagreements_gt_1pp'])} \\\\", "\\bottomrule", "\\end{tabular}"]
-w("S_ownership_sources", "\n".join(body), "largest_shareholder_coverage_20261025.json; ownership_llm_agreement_20261025.json")
+        f"Two-extractor disagreements beyond 1 pp & -- & {len(OA['block_disagreements_gt_1pp'])} \\\\", "\\bottomrule", "\\end{tabular}"]
+# 2026-11-27 (focused review r8, D3): reconcile the two stages with the 670 events of Table 3 from the merged ownership file itself
+_own_all = json.load(open(f"{D}/ownership_pre_event_all.json", encoding="utf-8"))
+_own_ok = {src: sum(1 for x in _own_all if x["source"] == src and not x.get("disagree")) for src in ("dart_api", "annual_report_llm_gpt")}
+_own_flag = {src: sum(1 for x in _own_all if x["source"] == src and x.get("disagree")) for src in ("dart_api", "annual_report_llm_gpt")}
+assert _own_ok["dart_api"] + _own_ok["annual_report_llm_gpt"] == int(nums["NAllOwnership"]), (_own_ok, nums["NAllOwnership"])
+body.insert(-2, f"Records flagged (total row vs row sum beyond 1 pp, or the two extractors beyond 1 pp) and excluded from the analysis & {_own_flag['dart_api']} & {_own_flag['annual_report_llm_gpt']} \\\\")
+body.insert(-2, f"Usable pre-announcement blocks entering Table~\\ref{{tab:sample}} & {_own_ok['dart_api']} & {_own_ok['annual_report_llm_gpt']} (total {nums['NAllOwnership']}) \\\\")
+w("S_ownership_sources", "\n".join(body), "largest_shareholder_coverage_20261025.json; ownership_llm_agreement_20261025.json; ownership_pre_event_all.json")
 # by-period headline (supporting)
 BPP = BP["by_period"]
 body = ["\\begin{tabular}{lrrrr}", "\\toprule", "Period & $n$ & Q5 $-$ Q1 BHAR (\\%) [CI] & Spearman $\\rho$ [$p$] & CAR slope [$p$] \\\\", "\\midrule"]
@@ -274,18 +282,19 @@ print(f"tables: {sorted(f for f in os.listdir(OUT) if f.endswith('.tex'))}\nmacr
 # Definitions (one row list -> short form in the main text, full form in the Supporting Information), theory mapping, mirroring
 # ======================================================================================================================
 AN_ = J("anchor_numbers.json".replace("anchor_numbers.json", "../literature/anchor_numbers.json")) if False else json.load(open(f"{P}/literature/anchor_numbers.json", encoding="utf-8"))
+_FH = J("followup_horizon_mde.json")   # 2026-11-28: the follow-up behind the labels, measured by code/50 (focused review r10, D3) — the D2 rule quotes it rather than a typed horizon
 DEFS = [  # (id, term, short definition, conceptual definition, operational rule and source, applied in)
  ("D1", "Captive spin-off (\\emph{mulchŏk bunhal})", "A division in which the parent receives all shares of the new company; the parent's shareholders receive none.",
   "A corporate division under the Korean Commercial Act's division provisions in which the surviving company holds 100\\% of the newly created company \\protect\\cite{kang2025}; unlike a US spin-off no shares are distributed to the parent's shareholders, and unlike an equity carve-out no shares are sold or listed at the division.",
   "DART division-resolution filings (\\emph{hoesa bunhal gyeoljeong}; from 2017 the material-event report) whose division type is the captive form (a mixed captive--equity division is kept when a wholly owned company is created); author rule, Section~\\ref{sec:sample}.", "Table~\\ref{tab:sample}; all tests"),
  ("D2", "Disposal", "The parent ceases to hold about 100\\% of the new company within the tracking window: sale of a majority, listing, or a stake sale or third-party investment taking the stake below 99.5\\%.",
   "A change in the ownership of the carved-out subsidiary: a sale, a listing, or a dilution of the parent's stake. Whether value leaves the parent's minority shareholders in the event \\protect\\cite{kang2025} is not observed; some disposals leave the parent whole.",
-  "Ownership of the new company read from the parent's annual reports (the schedule of equity investments in other corporations and the notes on subsidiaries) for each fiscal year from the division to 2025, with KIND listing records; majority sale, listing, or stake below 99.5\\% = disposed; 100\\% throughout = retained; mergers back into the parent and liquidations excluded; author rule, Section~\\ref{sec:sample}.", "Tables~\\ref{tab:sample}, \\ref{tab:gate1}, \\ref{tab:returns_by_outcome}, \\ref{tab:block_regressions}, \\ref{tab:reform}"),
+  f"Ownership of the new company read from the parent's annual reports (the schedule of equity investments in other corporations and the notes on subsidiaries) from the division's fiscal year to fiscal 2025 at the latest (the holdings schedule for the six fiscal years after the division, the report text for later reports; first recorded change up to {_FH['disposed']['max']} fiscal years after the division, latest report read up to {_FH['retained']['max']} years after it for retained subsidiaries), with KIND listing records; majority sale, listing, or stake below 99.5\\% = disposed; 100\\% in every report read = retained; mergers back into the parent and liquidations excluded; author rule, Section~\\ref{{sec:sample}}.", "Tables~\\ref{tab:sample}, \\ref{tab:gate1}, \\ref{tab:returns_by_outcome}, \\ref{tab:block_regressions}, \\ref{tab:reform}"),
  ("D3", "Early disposal", "First ownership change recorded in the fiscal year of the division or the next.", "A disposal executed soon after the division; the window overlaps the one-year return window but is dated by fiscal-year reports, not by trading days.", "first\\_change\\_fy $-$ division year $\\le 1$ from the annual-report labels; author rule.", "Tables~\\ref{tab:returns_by_outcome}, \\ref{tab:realized_controls}, \\ref{tab:block_terciles}"),
  ("D4", "Disposal signal", "The probability of disposal that two language models assign to the announcement filing, averaged.",
   "The disposal risk the filing disclosed, as read retrospectively by a model from the filing alone as of its date; a proxy for what a careful reader could have inferred (\\protect\\citeNP{kang2025}, Section 4, call this unlikely); the human comparison is described in Section~\\ref{sec:validity}.",
   "Each model reads the division-resolution filing as of its date and returns a probability (0--100) that the parent will not retain 100\\% within three to five fiscal years; mean over runs per model, then the two-model mean; identified condition unless stated; Section~\\ref{sec:signal}.", "Tables~\\ref{tab:gate1}, \\ref{tab:returns_by_score}, \\ref{tab:controls}"),
- ("D5", "Anonymized condition", "The same filing with parent and new-company names, group prefixes and dates masked, and the filing date withheld.", "A reading with the direct identification cues removed, which reduces but does not rule out recognition of the company from its transaction's content \\protect\\cite{glasserman2024}; a model's knowledge of how division filings tend to end remains.", "Regular-expression masking of names, group names and dates before the model reads the text; Section~\\ref{sec:signal}.", "Table~\\ref{tab:gate1}"),
+ ("D5", "Anonymized condition", "The same filing with parent and new-company names, group prefixes and dates masked, and the filing date withheld.", "A reading with the direct identification cues removed, which reduces but does not rule out recognition of the company from its transaction's content \\protect\\cite{glasserman2024}; a model's knowledge of how division filings tend to end remains.", "Regular-expression masking of names, group names and dates before the model reads the text; Section~\\ref{sec:signal}.", "Table S1, Panel B; Figure S2"),
  ("D6", "Controlling block", "Common shares held by the largest shareholder and related parties, as a share of common shares (0--1 in the regressions; percent in descriptive tables), at the fiscal year-end before the announcement year; treasury shares excluded.",
   "The reported controlling block, used as an imperfect proxy for the controller's cash-flow stake in the parent, the quantity that determines how much of a minority loss the controller bears \\protect\\cite{young2008}; it overstates the family's right where affiliates hold part of the block.",
   "2016+ announcements: the largest-shareholder table of the annual report via the DART API, total row minus treasury-share rows; earlier: the same table read from the annual report of the pre-division fiscal year (year-end column), or of the division year (year-start column) when the former is not available; Section~\\ref{sec:returns}.", "Tables~\\ref{tab:gate1}, \\ref{tab:block_terciles}, \\ref{tab:block_regressions}"),
@@ -409,6 +418,27 @@ for _f in _glob.glob(f"{P}/results/llm_judge/*__identified*.jsonl"):
 _pre_scores = [np.mean([np.mean(v["A"]), np.mean(v["B"])]) for k, v in _sc17.items() if "A" in v and "B" in v and "20170101" <= k[:8] < "20221001" and k in {x["rcept_no"] for x in v4_co}]
 _s = PP["disposal_score"]; assert abs(len(_pre_scores) - _s["n_pre"]) <= 5, (len(_pre_scores), _s["n_pre"])   # 212 vs 208: four filings have a probability but no parsed facts block
 mac("MDEScore", r(_z * float(np.std(_pre_scores, ddof=1)) * _math.sqrt(1 / _s["n_pre"] + 1 / _s["n_post"]), 2)); mac("ScoreSDPre", r(float(np.std(_pre_scores, ddof=1)), 2))
+# 2026-11-27 (MDE focused review r2, advisory "report confidence intervals, reserve MDEs for power"; r4 D2: the interval must come from the same series as the
+# displayed means): the pre/post disposal-score series rebuilt exactly as code/23_regulation_2022.py builds it (mean of every identified judgment of either model
+# per filing; 2017+ carve-outs from the raw division-decision list; post = received on or after 1 October 2022), asserted equal to the JSON means and counts.
+_sc_all = collections.defaultdict(list)
+for _f in _glob.glob(f"{P}/results/llm_judge*/*__identified*.jsonl"):
+    for _l in open(_f, encoding="utf-8"):
+        try: _r = json.loads(_l)
+        except Exception: continue
+        _pj = (_r.get("parsed") or {}).get("p_disposal")
+        if isinstance(_pj, (int, float)): _sc_all[_r["rcept_no"]].append(float(_pj) / 100)
+_dd = [r_ for r_ in json.load(open(f"{P}/data/raw/dart_division_decisions_2017_2026.json", encoding="utf-8")) if r_.get("type") == "carve_out"]
+_seen = set(); _pre_s, _post_s = [], []
+for r_ in _dd:
+    k_ = r_["rcept_no"]
+    if k_ in _seen or k_ not in _sc_all: continue
+    _seen.add(k_); v_ = float(np.mean(_sc_all[k_]))
+    (_post_s if k_[:8] >= "20221001" else _pre_s if int(k_[:4]) >= 2017 else []).append(v_)
+assert len(_pre_s) == _s["n_pre"] and len(_post_s) == _s["n_post"], (len(_pre_s), _s["n_pre"], len(_post_s), _s["n_post"])
+assert abs(float(np.mean(_pre_s)) - _s["mean_pre"]) < 5e-4 and abs(float(np.mean(_post_s)) - _s["mean_post"]) < 5e-4, (np.mean(_pre_s), _s["mean_pre"], np.mean(_post_s), _s["mean_post"])
+_d = float(np.mean(_post_s) - np.mean(_pre_s)); _se = _math.sqrt(np.var(_pre_s, ddof=1) / len(_pre_s) + np.var(_post_s, ddof=1) / len(_post_s))
+mac("ScorePrePostDiff", r(_d, 3)); mac("ScorePrePostCILo", r(_d - 1.96 * _se, 3)); mac("ScorePrePostCIHi", r(_d + 1.96 * _se, 3)); mac("ScorePrePostNRecon", f"{len(_pre_s)} and {len(_post_s)}")
 lines = [f"% generated by code/make_tables_cgir.py on {dt.date.today()} — every macro traces to a results file (see the generator for keys)"]
 for k, v in nums.items():
     safe = re.sub(r"[^A-Za-z]", "", k); lines.append(f"\\newcommand{{\\{safe}}}{{{v}}}")

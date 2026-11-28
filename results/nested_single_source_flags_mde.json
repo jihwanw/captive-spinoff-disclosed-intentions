@@ -1,0 +1,255 @@
+{
+ "generated": "2026-11-27T14:09:59+09:00",
+ "expectations_preregistered": "(written 2026-11-27 before the first run; a value outside its range is checked for a bug before it is used):\n  identity   all_majority reproduces results/nested_models_20261110.json ladder_pooled within 0.005 on M0..M3 (same seed, same n = 579)\n  single     M2 under model_a and model_b each in [0.63, 0.72]; any_judgment M2 in [0.63, 0.74]\n  increment  M3 − M2 in [0.05, 0.13] under every source; the 95% interval excludes 0 under every source\n  if the increment falls below 0.03 under a single-model source, the result is reported as a failure of the H1 robustness, not as a bug",
+ "judgments": {
+  "n_judgments": 1942,
+  "by_model": {
+   "us.openai.gpt-6.1-sol": 976,
+   "us.anthropic.claude-fable-5-1": 966
+  },
+  "filings": 720
+ },
+ "ladders": {
+  "all_majority": {
+   "M0_financial": {
+    "n_features": 14,
+    "cv_auc": 0.587
+   },
+   "M1_plus_purpose": {
+    "n_features": 21,
+    "cv_auc": 0.667
+   },
+   "M2_plus_mentions": {
+    "n_features": 26,
+    "cv_auc": 0.6796
+   },
+   "M3_plus_signal": {
+    "n_features": 27,
+    "cv_auc": 0.7702
+   },
+   "increment_M3_M2": {
+    "point": 0.0906,
+    "ci95": [
+     0.0518,
+     0.1279
+    ]
+   },
+   "share_flagged": {
+    "d_specialization": 0.991,
+    "d_efficiency": 0.965,
+    "d_sale_or_disposal": 0.092,
+    "d_fundraising_or_investment_attraction": 0.174,
+    "d_holding_company_or_group_restructuring": 0.171,
+    "d_regulatory_or_legal": 0.029,
+    "d_other": 0.206,
+    "d_mentions_listing_or_ipo": 0.96,
+    "d_mentions_external_investment_or_strategic_investor": 0.304,
+    "d_mentions_sale_or_buyer": 0.124,
+    "d_mentions_shareholder_protection_measures": 0.314,
+    "d_appraisal_rights_mentioned": 0.803
+   }
+  },
+  "model_a": {
+   "M0_financial": {
+    "n_features": 14,
+    "cv_auc": 0.587
+   },
+   "M1_plus_purpose": {
+    "n_features": 21,
+    "cv_auc": 0.6651
+   },
+   "M2_plus_mentions": {
+    "n_features": 26,
+    "cv_auc": 0.7107
+   },
+   "M3_plus_signal": {
+    "n_features": 27,
+    "cv_auc": 0.7895
+   },
+   "increment_M3_M2": {
+    "point": 0.0788,
+    "ci95": [
+     0.0454,
+     0.1129
+    ]
+   },
+   "share_flagged": {
+    "d_specialization": 0.991,
+    "d_efficiency": 0.965,
+    "d_sale_or_disposal": 0.093,
+    "d_fundraising_or_investment_attraction": 0.18,
+    "d_holding_company_or_group_restructuring": 0.178,
+    "d_regulatory_or_legal": 0.024,
+    "d_other": 0.235,
+    "d_mentions_listing_or_ipo": 0.097,
+    "d_mentions_external_investment_or_strategic_investor": 0.14,
+    "d_mentions_sale_or_buyer": 0.1,
+    "d_mentions_shareholder_protection_measures": 0.074,
+    "d_appraisal_rights_mentioned": 0.724
+   }
+  },
+  "model_b": {
+   "M0_financial": {
+    "n_features": 14,
+    "cv_auc": 0.587
+   },
+   "M1_plus_purpose": {
+    "n_features": 21,
+    "cv_auc": 0.666
+   },
+   "M2_plus_mentions": {
+    "n_features": 26,
+    "cv_auc": 0.6748
+   },
+   "M3_plus_signal": {
+    "n_features": 27,
+    "cv_auc": 0.7676
+   },
+   "increment_M3_M2": {
+    "point": 0.0928,
+    "ci95": [
+     0.0549,
+     0.1291
+    ]
+   },
+   "share_flagged": {
+    "d_specialization": 0.979,
+    "d_efficiency": 0.964,
+    "d_sale_or_disposal": 0.085,
+    "d_fundraising_or_investment_attraction": 0.161,
+    "d_holding_company_or_group_restructuring": 0.15,
+    "d_regulatory_or_legal": 0.026,
+    "d_other": 0.079,
+    "d_mentions_listing_or_ipo": 0.96,
+    "d_mentions_external_investment_or_strategic_investor": 0.288,
+    "d_mentions_sale_or_buyer": 0.119,
+    "d_mentions_shareholder_protection_measures": 0.361,
+    "d_appraisal_rights_mentioned": 0.803
+   }
+  },
+  "any_judgment": {
+   "M0_financial": {
+    "n_features": 14,
+    "cv_auc": 0.587
+   },
+   "M1_plus_purpose": {
+    "n_features": 21,
+    "cv_auc": 0.6596
+   },
+   "M2_plus_mentions": {
+    "n_features": 26,
+    "cv_auc": 0.6709
+   },
+   "M3_plus_signal": {
+    "n_features": 27,
+    "cv_auc": 0.7705
+   },
+   "increment_M3_M2": {
+    "point": 0.0996,
+    "ci95": [
+     0.0604,
+     0.1381
+    ]
+   },
+   "share_flagged": {
+    "d_specialization": 0.991,
+    "d_efficiency": 0.969,
+    "d_sale_or_disposal": 0.093,
+    "d_fundraising_or_investment_attraction": 0.183,
+    "d_holding_company_or_group_restructuring": 0.185,
+    "d_regulatory_or_legal": 0.031,
+    "d_other": 0.25,
+    "d_mentions_listing_or_ipo": 0.96,
+    "d_mentions_external_investment_or_strategic_investor": 0.313,
+    "d_mentions_sale_or_buyer": 0.124,
+    "d_mentions_shareholder_protection_measures": 0.361,
+    "d_appraisal_rights_mentioned": 0.803
+   }
+  }
+ },
+ "checks": [
+  {
+   "check": "identity: all_majority reproduces nested_models_20261110 ladder within 0.005",
+   "pass": true,
+   "detail": {
+    "M0_financial": [
+     0.587,
+     0.587
+    ],
+    "M1_plus_purpose": [
+     0.667,
+     0.667
+    ],
+    "M2_plus_mentions": [
+     0.6796,
+     0.6796
+    ],
+    "M3_plus_signal": [
+     0.7702,
+     0.7702
+    ]
+   }
+  },
+  {
+   "check": "single-model M2 in [0.63, 0.72] (model_a)",
+   "pass": true,
+   "detail": 0.7107
+  },
+  {
+   "check": "single-model M2 in [0.63, 0.72] (model_b)",
+   "pass": true,
+   "detail": 0.6748
+  },
+  {
+   "check": "any_judgment M2 in [0.63, 0.74]",
+   "pass": true,
+   "detail": 0.6709
+  },
+  {
+   "check": "M3 - M2 in [0.05, 0.13] and interval excludes 0 (all_majority)",
+   "pass": true,
+   "detail": {
+    "point": 0.0906,
+    "ci95": [
+     0.0518,
+     0.1279
+    ]
+   }
+  },
+  {
+   "check": "M3 - M2 in [0.05, 0.13] and interval excludes 0 (model_a)",
+   "pass": true,
+   "detail": {
+    "point": 0.0788,
+    "ci95": [
+     0.0454,
+     0.1129
+    ]
+   }
+  },
+  {
+   "check": "M3 - M2 in [0.05, 0.13] and interval excludes 0 (model_b)",
+   "pass": true,
+   "detail": {
+    "point": 0.0928,
+    "ci95": [
+     0.0549,
+     0.1291
+    ]
+   }
+  },
+  {
+   "check": "M3 - M2 in [0.05, 0.13] and interval excludes 0 (any_judgment)",
+   "pass": true,
+   "detail": {
+    "point": 0.0996,
+    "ci95": [
+     0.0604,
+     0.1381
+    ]
+   }
+  }
+ ],
+ "n_pass": 8,
+ "n_checks": 8
+}

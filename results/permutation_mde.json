@@ -1,0 +1,112 @@
+{
+ "generated": "2026-11-24T23:24:21",
+ "expectations_preregistered": "(written 2026-11-25 before the first run):\n  (a) observed increment (n_rep = 10, grouped) within +-0.015 of the published 0.090; permutation null mean in [-0.03, 0.01] and sd <= 0.03;\n      p_perm <= 0.01 (no more than 2 of 200 permutations reach the observed increment)\n  (b) p_perm <= 0.02; permutation null sd in [0.04, 0.10] (the analytic HC1 s.e. is 0.068)\n  (c) observed +0.0376 (HC1 p .045): p_perm in [0.01, 0.15] \u2014 the permutation test is expected to agree with the analytic test within a factor of about two",
+ "checks": [
+  {
+   "check": "(a) identity permutation reproduces the increment",
+   "pass": true,
+   "detail": {
+    "identity": 0.089159,
+    "observed": 0.089159
+   }
+  },
+  {
+   "check": "(a) observed increment within \u00b10.015 of published 0.090",
+   "pass": true,
+   "detail": {
+    "observed": 0.0892,
+    "published": 0.09
+   }
+  },
+  {
+   "check": "(a) null mean in [-0.03, 0.01], sd <= 0.03",
+   "pass": true,
+   "detail": {
+    "mean": -0.001,
+    "sd": 0.0028
+   }
+  },
+  {
+   "check": "(a) p_perm <= 0.01 (<= 2 of 200 reach the observed increment)",
+   "pass": true,
+   "detail": {
+    "n_ge": 0,
+    "p": 0.004975124378109453
+   }
+  },
+  {
+   "check": "(b) identity reproduces code/19 spec 3 within 0.0015",
+   "pass": true,
+   "detail": {
+    "observed": -0.195,
+    "published": -0.195
+   }
+  },
+  {
+   "check": "(b) p_perm <= 0.02",
+   "pass": true,
+   "detail": {
+    "p_perm": 0.005997001499250375
+   }
+  },
+  {
+   "check": "(b) null sd in [0.04, 0.10]",
+   "pass": true,
+   "detail": {
+    "null_sd": 0.0672
+   }
+  },
+  {
+   "check": "(c) identity reproduces code/19 ann_car spec 1 within 0.0015",
+   "pass": true,
+   "detail": {
+    "observed": 0.0376,
+    "published": 0.0376
+   }
+  },
+  {
+   "check": "(c) p_perm in [0.01, 0.15]",
+   "pass": true,
+   "detail": {
+    "p_perm": 0.09095452273863068
+   }
+  }
+ ],
+ "auc_increment": {
+  "n": 579,
+  "n_rep": 10,
+  "n_perm": 200,
+  "auc_m2": 0.6828,
+  "auc_m3": 0.772,
+  "increment_observed": 0.0892,
+  "published_n_rep50": 0.09,
+  "null_mean": -0.001,
+  "null_sd": 0.0028,
+  "null_max": 0.014,
+  "null_q99": 0.0091,
+  "p_perm_one_sided": 0.004975124378109453,
+  "n_perm_ge_observed": 0
+ },
+ "rank_return_slope": {
+  "n": 559,
+  "coef_observed": -0.195,
+  "published": -0.195,
+  "null_mean": 0.0002,
+  "null_sd": 0.0672,
+  "p_perm_two_sided": 0.005997001499250375,
+  "n_perm": 2000,
+  "identity_equals_observed": true
+ },
+ "announcement_car_slope": {
+  "n": 560,
+  "coef_observed": 0.0376,
+  "published": 0.0376,
+  "null_mean": -0.0004,
+  "null_sd": 0.022,
+  "p_perm_two_sided": 0.09095452273863068,
+  "n_perm": 2000,
+  "identity_equals_observed": true
+ },
+ "n_pass": 9,
+ "n_checks": 9
+}

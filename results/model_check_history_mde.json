@@ -1,0 +1,84 @@
+{
+ "generated": "2026-11-25T14:46:44",
+ "source": "docs/WINNING_MEMO_20261014.md (2026-11-24 22:57 entry: 'v1 10/15 -> v2 14/17 -> v3 17/17') and docs/MODEL_CHECK_NOTE_mde.md ('What the runs changed (version 1 -> 2 -> 3)'); the v1 and v2 scripts were edited in place and their JSON outputs were not kept, so the tallies are transcribed from the session record written at the time",
+ "runs": [
+  {
+   "version": 1,
+   "n_pass": 10,
+   "n_checks": 15,
+   "changes_after": [
+    "coding error: under the mandate every filing carries a block (a recital is a block); v1 counted only soft/binding statements as presence",
+    "boundary condition found: b_Y < 0 only if signalled disposals are harmful on average -> stated as the premise of H3(b)",
+    "prediction withdrawn: a uniform division-level cost leaves the composition of surviving filings unchanged (its sign is ambiguous)",
+    "model enriched: retainers differ in exposure lambda_i (soft statements appear)"
+   ]
+  },
+  {
+   "version": 2,
+   "n_pass": 14,
+   "n_checks": 17,
+   "changes_after": [
+    "transfer structure G = phi L for L > 0 (wedge phi - alpha carries H2; signalled disposals harmful on average once the harmful share exceeds about 0.60)",
+    "listing review acts on intent/route (mean pi), not on the number of divisions; the appraisal put deters weakly at observed moneyness"
+   ]
+  },
+  {
+   "version": 3,
+   "n_pass": 17,
+   "n_checks": 17,
+   "changes_after": [
+    "dominance diagnostic added (focused review r10): is the realised early loss FOSD-ordered in the forecast? base case and no-benign case; the first run's adjacent-pair mean criterion (>= 90% rising; observed 0.75) was mis-set for bins whose forecasts differ by < 0.01 and was replaced by a Spearman criterion before the second run (both recorded in the script)"
+   ]
+  },
+  {
+   "version": "3, with the dominance diagnostic",
+   "n_pass": 19,
+   "n_checks": 19,
+   "changes_after": []
+  }
+ ],
+ "label_revisions": [
+  {
+   "date": "2026-11-27",
+   "reason": "MDE focused review r2 (gpt-6-astra), MUST-FIX 9 and D3: identify the clause each pass checks; thresholds stated as parameter-dependent scoring rules",
+   "changes": [
+    "P2 third check relabelled as a scoring rule at the base parameters, not a derived bound (criterion unchanged: |coef alpha| < 0.25 |coef pi|)",
+    "P4b relabelled: scores slope_post > slope_pre (imposed pricing rule); the simulation does not predict a zero pre-reform slope because moneyness is built from the expected fall that also enters CAR",
+    "P4c kappa_s = 0 relabelled: no owner recites under a free soft statement, so the contrast cannot separate types (criterion unchanged)"
+   ],
+   "numbers_changed": false,
+   "n_pass_after": 17,
+   "n_checks_after": 17
+  },
+  {
+   "date": "2026-11-27",
+   "reason": "MDE focused review r6 (gpt-6-astra), MUST-FIX 2: positive average loss among signalled disposals is necessary, not sufficient, for b_Y < 0; the two P3 rows relabelled (base case; scan as diagnostic)",
+   "numbers_changed": false,
+   "n_pass_after": 17,
+   "n_checks_after": 17
+  },
+  {
+   "date": "2026-11-28",
+   "reason": "MDE focused review r9 (claude-fable-5-1), MUST-FIX 1 / D2: Section 3.4 states that a positive average loss among signalled disposals does not by itself give the covariance condition; 'necessary' deleted from the P3 scan label (necessity is not general); note item 2 restated as the covariance condition",
+   "numbers_changed": false,
+   "n_pass_after": 17,
+   "n_checks_after": 17
+  }
+ ],
+ "criterion_revisions": [
+  {
+   "date": "2026-11-28",
+   "check": "P3 dominance (diagnostic, base case)",
+   "original": "share of adjacent forecast bins with a rising mean of the realised early loss >= 0.9",
+   "observed_first_run": 0.75,
+   "revised": "Spearman rank correlation between bin forecast and bin mean >= 0.8 and OLS slope of the loss on the forecast > 0",
+   "reason": "17 distinct forecast values, nine between 0.718 and 0.760; adjacent means differ by less than 1.5 s.e. there; not a coding error (bin table inspected)",
+   "observed_second_run": {
+    "spearman": 0.892,
+    "slope": 0.299,
+    "share_rising": 0.75
+   },
+   "other_components_unchanged": true
+  }
+ ]
+}

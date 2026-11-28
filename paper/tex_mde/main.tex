@@ -1,0 +1,42 @@
+% MDE manuscript — anonymous main document (Managerial and Decision Economics, Wiley; double-blind: authors, affiliations, acknowledgements
+% and the data availability statement are on the separate title page). Author Guidelines read from the text the author pasted on 2026-11-24
+% (results/journal_search/MDE_AUTHOR_GUIDELINES_pasted_20261124.md): no word or page limit stated; abstract <= 250 words with no citations;
+% 3 cm margins; tables after the references in the submitted file (endfloat switch below; the reading copy keeps them in place); figures as
+% separate .tiff/.eps files at submission; APA 6th references with DOIs. Every number is a macro generated from results/*.json.
+\documentclass[12pt]{article}
+\usepackage[margin=3cm]{geometry}\usepackage{mathptmx}\usepackage{setspace}\doublespacing
+\usepackage{booktabs}\usepackage{array}\usepackage{amsmath}\usepackage{graphicx}\usepackage{threeparttable}\usepackage{rotating}
+\newif\ifinlinefloats\inlinefloatstrue   % the package builder sets \inlinefloatsfalse for the submitted file (tables after the references, MDE guidelines)
+\ifinlinefloats\else\usepackage[nolists,tablesfirst]{endfloat}\renewcommand{\efloatseparator}{\mbox{}}\DeclareDelayedFloatFlavor{sidewaystable}{table}\fi
+\usepackage{placeins}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.06}\renewcommand{\floatpagefraction}{0.75}\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+\usepackage[hidelinks]{hyperref}\usepackage{url}\usepackage{apacite}
+\input{../tables/numbers}
+\input{../tables/numbers_model_mde}
+\input{../tables/numbers_rigor_mde}
+\newif\ifanon\anontrue   % the package builder sets \anonfalse for the author copy
+\input{archive_ids}       % \ArchiveTag, \ArchiveVersionDOI, \ArchiveConceptDOI
+\newcommand{\tabnote}[1]{\par\vspace{4pt}\begin{minipage}{\linewidth}\singlespacing\small\emph{Note.} #1\end{minipage}}
+\newcommand{\captive}{captive spin-off}
+\title{Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs}
+\author{}\date{}
+\begin{document}
+\thispagestyle{empty}
+{\centering\singlespacing{\Large\bfseries Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs\par}\vspace{6pt}{\normalsize Short title: Disclosed intentions in captive spin-offs\par}\vspace{10pt}}
+\input{sec0_abstract}
+\clearpage
+\input{sec1_intro}
+\input{sec2_setting}
+\input{sec3_model}
+\FloatBarrier
+\input{sec4_data}
+\FloatBarrier
+\input{sec5_strategy}
+\FloatBarrier
+\input{sec6_results}
+\input{sec7_discussion}
+\input{sec8_conclusion}
+\ifanon\else\input{sec9_availability}\fi   % the data availability statement names the repository; it is on the title page and kept in the author copy only
+{\singlespacing\renewcommand{\bibliographytypesize}{\footnotesize}\setlength{\bibitemsep}{2pt}\bibliographystyle{apacite}
+\bibliography{../tex/refs,../tex/refs_manual}}
+\end{document}

@@ -1,0 +1,156 @@
+{
+ "generated": "2026-11-28T12:15:23+09:00",
+ "expectations_preregistered": "(2026-11-10): blocks found in >= 55 of 66 post-reform filings and in <= 3 pre-reform filings; sale_plan filings\nhave the highest mean S (> 0.7) and the highest realised early-disposal share; charter_vote filings the lowest S (< 0.4); CAR by category:\nno prior, recorded.",
+ "coverage": {
+  "captive_filings_2017plus": 294,
+  "with_text": 293,
+  "post_reform": 66,
+  "post_with_block": 61,
+  "pre_reform": 228,
+  "pre_with_block": 0
+ },
+ "post_reform_categories": {
+  "charter_vote": 7,
+  "no_listing_horizon": 3,
+  "unlisted_soft": 34,
+  "sale_plan": 6,
+  "payout_policy": 5,
+  "disclosure_commit": 5,
+  "consult_shareholders": 4,
+  "appraisal_only": 2,
+  "none": 12
+ },
+ "post_reform_strength": {
+  "0": 27,
+  "1": 29,
+  "2": 3,
+  "3": 7
+ },
+ "post_reform_plan_no_listing_5y": 22,
+ "post_by_strength": {
+  "0.0": {
+   "n": 27,
+   "mean_S": 0.662,
+   "mean_car3_pct": 5.66,
+   "n_car": 12,
+   "disposed_share": 0.636,
+   "n_labelled": 11,
+   "early_share": 0.556
+  },
+  "1.0": {
+   "n": 29,
+   "mean_S": 0.453,
+   "mean_car3_pct": 6.19,
+   "n_car": 23,
+   "disposed_share": 0.2,
+   "n_labelled": 25,
+   "early_share": 0.13
+  },
+  "2.0": {
+   "n": 3,
+   "mean_S": 0.343,
+   "mean_car3_pct": -2.26,
+   "n_car": 3,
+   "disposed_share": 0.0,
+   "n_labelled": 1,
+   "early_share": 0.0
+  },
+  "3.0": {
+   "n": 7,
+   "mean_S": 0.5,
+   "mean_car3_pct": 6.69,
+   "n_car": 5,
+   "disposed_share": 0.333,
+   "n_labelled": 6,
+   "early_share": 0.2
+  }
+ },
+ "post_by_category": {
+  "charter_vote": {
+   "n": 7,
+   "mean_S": 0.5,
+   "mean_car3_pct": 6.69,
+   "disposed_share": 0.333,
+   "n_labelled": 6
+  },
+  "no_listing_horizon": {
+   "n": 3,
+   "mean_S": 0.343,
+   "mean_car3_pct": -2.26,
+   "disposed_share": 0.0,
+   "n_labelled": 1
+  },
+  "unlisted_soft": {
+   "n": 34,
+   "mean_S": 0.463,
+   "mean_car3_pct": 5.77,
+   "disposed_share": 0.214,
+   "n_labelled": 28
+  },
+  "sale_plan": {
+   "n": 6,
+   "mean_S": 0.978,
+   "mean_car3_pct": 2.25,
+   "disposed_share": 1.0,
+   "n_labelled": 2
+  },
+  "payout_policy": {
+   "n": 5,
+   "mean_S": 0.625,
+   "mean_car3_pct": 3.96,
+   "disposed_share": 0.6,
+   "n_labelled": 5
+  },
+  "disclosure_commit": {
+   "n": 5,
+   "mean_S": 0.968,
+   "mean_car3_pct": 10.45,
+   "disposed_share": 1.0,
+   "n_labelled": 1
+  },
+  "consult_shareholders": {
+   "n": 4,
+   "mean_S": 0.375,
+   "mean_car3_pct": 0.72,
+   "disposed_share": 0.0,
+   "n_labelled": 2
+  },
+  "appraisal_only": {
+   "n": 2,
+   "mean_S": 0.695,
+   "mean_car3_pct": 26.91,
+   "disposed_share": 1.0,
+   "n_labelled": 1
+  },
+  "none": {
+   "n": 12,
+   "mean_S": 0.647,
+   "mean_car3_pct": 3.85,
+   "disposed_share": 0.667,
+   "n_labelled": 6
+  }
+ },
+ "post_tests": {
+  "spearman_strength_S": {
+   "rho": -0.273,
+   "p": 0.073,
+   "n": 44
+  },
+  "sale_plan_vs_rest_S": {
+   "mean_sale_plan": 0.978,
+   "mean_rest": 0.488,
+   "mw_p": null
+  },
+  "spearman_strength_car3": {
+   "rho": -0.04,
+   "p": 0.8,
+   "n": 43
+  }
+ },
+ "expectation_check": {
+  "post_blocks_ge_55": true,
+  "pre_blocks_le_3": true,
+  "sale_plan_mean_S_gt_0.7": true,
+  "charter_vote_mean_S_lt_0.4": false
+ }
+}
