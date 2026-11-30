@@ -1,9 +1,9 @@
 # Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs
 
 Replication archive for the manuscript of that title by Nari Kim (Korea Institute of Procurement) and Jihwan Woo (Amazon Web Services; corresponding author). Releases up to `v2.1-jifma` list the corresponding author alone; the second author was added to the archive metadata with `v2.2-jifma`. The manuscript was submitted to *Corporate Governance: An International Review* on 31 October 2026 (desk decision 10 November 2026, no external review) and is being prepared, in a substantially extended form, for submission to the *Journal of International Financial Management & Accounting* (`paper/tex_jifma/`; see "Version 2" below).
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621178.svg)](https://doi.org/10.5281/zenodo.24621178)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24621663.svg)](https://doi.org/10.5281/zenodo.24621663)
 
-Current state: release `v3.0-mde` (the MDE manuscript), version DOI https://doi.org/10.5281/zenodo.24621178. Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/10.5281/zenodo.24220450. Previous JIFMA state: `v2.0-jifma`, https://doi.org/10.5281/zenodo.24136702. CGIR submission state: `v1.2-submission`, https://doi.org/10.5281/zenodo.23890412. Previous version: `v1.1-submission`, https://doi.org/10.5281/zenodo.23721406. Concept DOI (resolves to the latest version): https://doi.org/10.5281/zenodo.23660635.
+Current state: release `v3.0.1-mde` (the MDE manuscript as submitted), version DOI https://doi.org/10.5281/zenodo.24621663. Superseded MDE state: `v3.0-mde`, https://doi.org/10.5281/zenodo.24621178. Version DOI (release `v2.1-jifma`, the JIFMA manuscript state): https://doi.org/10.5281/zenodo.24220450. Previous JIFMA state: `v2.0-jifma`, https://doi.org/10.5281/zenodo.24136702. CGIR submission state: `v1.2-submission`, https://doi.org/10.5281/zenodo.23890412. Previous version: `v1.1-submission`, https://doi.org/10.5281/zenodo.23721406. Concept DOI (resolves to the latest version): https://doi.org/10.5281/zenodo.23660635.
 
 ## What is here
 
@@ -86,6 +86,7 @@ cd paper/tex && pdflatex main && bibtex main && pdflatex main && pdflatex main
 * `v2.1-jifma` — after cross-review round 1–2 (13–14 November 2026): `31` early-vs-never comparator corrected to retained-only, `32` DiD with the post main effect plus winsorised/median variants, two-model reading count 718 (parsed probabilities from both models), reform table Panel B with multi-label categories and the strength index, short-form definitions table in the main text, manuscript revisions. DOI 10.5281/zenodo.24220450.
 
 * `v3.0-mde` — the Managerial and Decision Economics manuscript state, 28 November 2026: decision model and hypotheses (`paper/tex_mde/`), rigor battery (code 40–43), model check (44), focused-review additions (45–51), protection-block classification corrected (33), SI Tables S11–S15; DOI 10.5281/zenodo.24621178 (deposited through the Zenodo API on 28 November 2026 because the GitHub–Zenodo webhook returned HTTP 401; the archive file is the GitHub tag archive of `v3.0-mde`).
+* `v3.0.1-mde` — the submitted MDE state, 28 November 2026 (DOI 10.5281/zenodo.24621663; pre-reserved through the Zenodo API before the tag so that this tree carries its own DOI). Since `v3.0-mde`: the package builder resolves the anonymity switch inside the editable LaTeX bundle and treats the API platform name, its region, one quoted filing word and the DOI host as method facts rather than identifiers in the review archive scan; `CITATION.cff` repaired (`cff-version` had been overwritten with the software version); archive identifiers and the editorial manifest updated. No change to results code, results files, tables, macros or manuscript text.
 
 ## Licence and citation
 

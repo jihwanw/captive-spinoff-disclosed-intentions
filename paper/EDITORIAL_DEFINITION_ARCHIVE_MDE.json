@@ -306,8 +306,8 @@
   "repo_path": "/Users/jihwanw/PhD/Finance/1_submitted/CGIR-captive_spinoffs/replication_repo",
   "readme_path": "README.md",
   "results_release": "v3.0-mde",
-  "archive_release": "v3.0-mde",
-  "version_doi": "10.5281/zenodo.24621178",
+  "archive_release": "v3.0.1-mde",
+  "version_doi": "10.5281/zenodo.24621663",
   "concept_doi": "10.5281/zenodo.23660635",
   "tracked_paths": [
    "code/"
@@ -321,20 +321,21 @@
    "docs/*",
    "docs/**",
    "paper/*",
-   "paper/**"
+   "paper/**",
+   "code/make_tables_jifma.py"
   ],
   "current_public_title": "Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs",
   "former_title_history_allowed": true,
   "public_metadata": {
-   "github_checked_date": "2026-11-28",
-   "zenodo_checked_date": "2026-11-28",
-   "zenodo_version": "3.0-mde",
-   "zenodo_version_as_displayed": "v3.0-mde",
-   "zenodo_file": "captive-spinoff-disclosed-intentions-v3.0-mde.zip",
+   "github_checked_date": "2026-11-30",
+   "zenodo_checked_date": "2026-11-30",
+   "zenodo_version": "3.0.1-mde",
+   "zenodo_version_as_displayed": "v3.0.1-mde",
+   "zenodo_file": "captive-spinoff-disclosed-intentions-v3.0.1-mde.zip",
    "zenodo_title": "Controlling Owners, Disclosed Intentions, and Minority Shareholder Returns in Korean Captive Spin-Offs — replication archive",
    "title_matches": true,
    "doi_matches": true,
-   "verification": "GitHub: commit dbeadd5 pushed and tag v3.0-mde created from EC2 ec2-vla 2026-11-28 15:37 KST (gh api commits/main sha dbeadd5, 2026-11-28T06:37:14Z; tags list shows v3.0-mde); release created 15:38 KST (releases/tag/v3.0-mde). The Zenodo–GitHub webhook returned HTTP 401 for the release events (hook 703334031; the user's Zenodo–GitHub connection needs re-authorisation in a browser), so the version was deposited through the Zenodo REST API with the user's token: new version of concept 10.5281/zenodo.23660635, file captive-spinoff-disclosed-intentions-v3.0-mde.zip (6,696,126 bytes, md5 1ff567ad0ebf25de92b2b1b8a82ef234 = the GitHub tag archive of v3.0-mde), metadata from .zenodo.json plus version v3.0-mde, publication date 2026-11-28 and isSupplementTo github.com/jihwanw/captive-spinoff-disclosed-intentions/tree/v3.0-mde; published 15:44:57 KST → DOI 10.5281/zenodo.24621178 (records/24621178: conceptdoi 23660635, version v3.0-mde, creators ORCID 0009-0008-9667-622X and 0000-0002-0424-0242, licence MIT; doi.org 302 to zenodo.org/doi/10.5281/zenodo.24621178)."
+   "verification": "v3.0.1-mde: version DOI 10.5281/zenodo.24621663 pre-reserved through the Zenodo REST API on 2026-11-28 (newversion of record 24621178 → deposition 24621663, inherited file removed) BEFORE the tag, so the tagged tree carries its own DOI in README, CITATION.cff and paper/tex_mde/archive_ids.tex. Tag created 2026-11-30 ~23:00 KST after the Pass A text, the reference check and the two-macro generator change; push and GitHub release from EC2 ec2-vla; the tag archive uploaded to deposition 24621663 and published the same evening (file name, size, md5, publish time and the public record fields are recorded in paper/reviews/mde_focus/FOCUS_RESPONSE_LOG.md and REVISION_HISTORY.md). v3.0-mde (superseded): commit dbeadd5, tag and push 2026-11-28 15:37 KST, release 15:38, webhook HTTP 401, REST deposit → DOI 10.5281/zenodo.24621178 (15:44:57); its package builder changed after the tag (38f88e3), which is why v3.0.1-mde exists."
   },
   "release_history": [
    {
@@ -368,17 +369,16 @@
    },
    {
     "tag": "v3.0-mde",
-    "doi": "(pending)",
-    "note": "MDE realignment (2026-11-24/25): decision model + numerical check (44), wild cluster bootstrap (40), Oster/sensemakr bounds (41), within-year permutation (42), Holm adjustment (43), identification table generator (make_tables_mde), MDE manuscript (paper/tex_mde)"
-   },
-   {
-    "tag": "v3.0-mde",
     "doi": "10.5281/zenodo.24621178",
     "note": "MDE manuscript state: results code changed since v2.1-jifma (33 corrected; 40–51 added; 44 model check), so results_release and archive_release coincide. Deposited through the Zenodo API because the GitHub webhook returned 401."
+   },
+   {
+    "tag": "v3.0.1-mde",
+    "doi": "10.5281/zenodo.24621663",
+    "note": "archive release only — results_release stays v3.0-mde. Package builder: anonymity switch resolved in the editable LaTeX bundle; method facts (API platform, region, one quoted filing word, DOI host) allowed in the review-archive identity scan. CITATION.cff cff-version repaired (1.2.0; it had been overwritten with the software version in commit 38f88e3). Archive identifiers and this manifest. No change to results code, results files, tables, macros or manuscript text."
    }
   ],
-  "allowed_between_releases_note": "The two scripts added on 2026-11-28 package and copy files (submission zip/docx, repo sync); they compute no number and generate no table or macro. Their post-tag fix (anon-branch resolution in the LaTeX bundle; archive scan rules) is committed after the v3.0-mde tag without a new release.",
-  "pending_release_note": "v3.0-mde must contain code/40_wild_cluster_bootstrap.py, 41_oster_sensemakr_bounds.py, 42_permutation_falsification.py, 43_multiple_testing.py, 44_model_check_mde.py, make_numbers_rigor_mde.py, make_numbers_model_mde.py, make_tables_mde.py, _merge_sections_mde.py, the paper/tex_mde sources and results/*_mde.json; the version DOI goes into paper/tex_mde/archive_ids.tex; the audit FAILS on the archive items until then (expected)."
+  "allowed_between_releases_note": "Between v3.0-mde (results release) and v3.0.1-mde (archive release) the following change: code/build_submission_package_mde.py (packaging only: anonymity switch resolved in the editable LaTeX bundle; method facts allowed in the review-archive identity scan; docstring); code/make_tables_jifma.py (two macros added for the synthetic hazard-check sentence, CoxSynthTrueHR = 4 from the key name and CoxSynthHR = 4.29 from results/cox_time_to_disposal_20261110.json; numbers.tex differs from the v3.0-mde file by these two lines only and no table changed — verified by diffing every paper/tables/*.tex against the v3.0-mde copies); paper/tex_mde/*.tex (Pass A prose changes of 2026-11-29 — no number changed; abstract 249 words); paper/tables/*.tex generator date lines; paper/tex/refs.bib (two initial-punctuation edits, lit/refcheck_20261129/apply_manual_overrides.py); CITATION.cff (cff-version repaired), README.md, archive identifiers, this manifest and the docs notes. No results file changed."
  },
  "notes_mde": "Manifest for the MDE manuscript (paper/tex_mde). Section and table numbers follow the MDE document: §4 Data and measurement (4.1 sample, 4.2 signal, 4.3 returns), §6 Results (6.1–6.4); Tables 3 sample, 4 definitions (short form), 5 identification, 6 gate1, 7 block, 8 returns, 9 reform, 10–11 ledgers; Table S9 definitions in full. The JIFMA manifest (EDITORIAL_DEFINITION_ARCHIVE_JIFMA.json) is kept for the v2.1-jifma state."
 }

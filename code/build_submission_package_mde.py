@@ -94,7 +94,7 @@ for src, dst in (("cover_page.md", "02_Title_Page.docx"), ("cover_letter.md", "0
 # ---- 4. flat LaTeX bundle (main.tex at the root; ../tables, ../figures, ../tex paths rewritten; anon + endfloat switches set as submitted)
 bundle = OUT / "01_Main_Manuscript_LaTeX.zip"
 def resolve_anon(s):
-    """Resolve \ifanon ... \else ... \fi to the anonymous branch so that the editable source carries no author-identifying text (2026-11-28)."""
+    r"""Resolve \ifanon ... \else ... \fi to the anonymous branch so that the editable source carries no author-identifying text (2026-11-28)."""
     s = re.sub(r"\\ifanon(.*?)\\else(.*?)\\fi", lambda mm: mm.group(1), s, flags=re.S)
     return re.sub(r"\\ifanon(.*?)\\fi", lambda mm: mm.group(1), s, flags=re.S)
 def flat(s): return resolve_anon(s).replace("../tables/", "").replace("../figures/", "").replace("../tex/", "")

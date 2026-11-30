@@ -97,6 +97,8 @@ mac("CoxHRUnit", r(H["S"]["hr"], 1)); mac("CoxHRBlock", r(H["block10"]["hr"], 3)
 mac("KMLowOneY", pct(KM["low"]["disposed_by_year_1"], 0)); mac("KMMidOneY", pct(KM["mid"]["disposed_by_year_1"], 0)); mac("KMHighOneY", pct(KM["high"]["disposed_by_year_1"], 0))
 mac("KMAllOneY", pct(CX["kaplan_meier_sample_A"]["all"]["disposed_by_year_1"], 0)); mac("KMAllFiveY", pct(CX["kaplan_meier_sample_A"]["all"]["disposed_by_year_5"], 0))
 mac("CoxPermHR", r(CX["control_permuted_S"]["hr"], 2)); mac("CoxPHp", r(A["ph_test_rank"]["S"]["p"], 3))
+# synthetic known-answer control (code/28: true HR per unit of S is the integer in the key name; the recovered Cox HR is the stored value) — added 2026-11-29 for the §6.1 sentence
+_syn_key = "control_synthetic_true_hr_4"; mac("CoxSynthTrueHR", re.search(r"true_hr_(\d+)$", _syn_key).group(1)); mac("CoxSynthHR", r(CX[_syn_key]["cox_hr"], 2))
 
 # ---------------- Table 4 Panel A: returns on the signal across specifications (19 published / 29 / 27 / 34)
 T6 = IF["table6_returns_on_signal"]; GR = GC["regressions"]
